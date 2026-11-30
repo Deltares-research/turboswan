@@ -5,8 +5,7 @@ import logging
 import pathlib
 import sys
 
-from turboswan import training
-from turboswan.training_mlflow import track_training_run
+from turboswan.core.configuration import TrainConfig, apply_overrides
 
 log = logging.getLogger(__name__)
 
@@ -26,7 +25,7 @@ def run_trial(
 	"""
 	logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
 	log.info("config_index=%d overrides=%s", config_index, overrides)
-	config = training.TrainConfig.model_validate(training.apply_overrides(base_config, overrides))
+	config = TrainConfig.model_validate(apply_overrides(base_config, overrides))
 	config._recipe_toml = recipe_toml.encode("utf-8") if isinstance(recipe_toml, str) else recipe_toml
 	if config.mlflow is None:
 		raise ValueError("the sweep's base config needs an [mlflow] section")
@@ -43,6 +42,8 @@ def run_trial(
 			},
 		}
 	)
+	from turboswan.training_mlflow import track_training_run
+
 	tracked = track_training_run(config, nested=True)
 	metrics = {name: float(values[-1]) for name, values in tracked.history.history.items()}
 	log.info("config_index=%d metrics=%s", config_index, metrics)

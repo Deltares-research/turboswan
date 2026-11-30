@@ -38,5 +38,5 @@ def fake_trial(monkeypatch: pytest.MonkeyPatch) -> Mock:
         return SimpleNamespace(run_id="run", history=SimpleNamespace(history=history))
 
     mock = Mock(side_effect=track)
-    monkeypatch.setattr("turboswan.mlops.sweeps.trial.track_training_run", mock)
+    monkeypatch.setattr("turboswan.training_mlflow.track_training_run", mock)
     return mock

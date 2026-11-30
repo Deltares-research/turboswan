@@ -10,9 +10,9 @@ DEMO_CONFIG = Path(__file__).parents[1] / "configs" / "demo.toml"
 @pytest.fixture
 def e2e_data_dir() -> Path:
     """Locate the manually prepared demo data named by the demo recipe, or skip the test."""
-    from turboswan import training
+    from turboswan.core import configuration
 
-    data_dir = training.load_config(DEMO_CONFIG).data.data_dir
+    data_dir = configuration.load_config(DEMO_CONFIG).data.data_dir
     required = [
         data_dir / "min_max_files" / "min-max-values-all.nc",
         data_dir / "valid-mask.npy",
@@ -34,10 +34,10 @@ def e2e_data_dir() -> Path:
 @pytest.fixture
 def e2e_config_dict(e2e_data_dir: Path, tmp_path: Path) -> dict:
     """Demo recipe pointed at the local data, with every output under tmp_path."""
-    from turboswan import training
+    from turboswan.core import configuration
 
-    return training.apply_overrides(
-        training.load_raw_config(DEMO_CONFIG),
+    return configuration.apply_overrides(
+        configuration.load_raw_config(DEMO_CONFIG),
         {
             "data.source": str(e2e_data_dir),
             "run.model_dir": str(tmp_path / "models"),
@@ -50,6 +50,6 @@ def e2e_config_dict(e2e_data_dir: Path, tmp_path: Path) -> dict:
 @pytest.fixture
 def e2e_config(e2e_config_dict: dict):
     """Validated form of ``e2e_raw_config``."""
-    from turboswan import training
+    from turboswan.core import configuration
 
-    return training.TrainConfig.model_validate(e2e_config_dict)
+    return configuration.TrainConfig.model_validate(e2e_config_dict)

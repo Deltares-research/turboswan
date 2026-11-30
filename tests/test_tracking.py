@@ -11,6 +11,7 @@ import tensorflow as tf
 import xarray as xr
 
 from turboswan import training
+from turboswan.core import configuration
 from turboswan.mlops.tracking.comparisons import log_comparisons
 
 
@@ -25,7 +26,7 @@ def test_tracking_labels_load_from_the_training_recipe(tmp_path: Path) -> None:
         '[mlflow.variable_descriptions]\nhs = "significant wave height"\n'
     )
 
-    config = training.load_config(recipe_path)
+    config = configuration.load_config(recipe_path)
 
     assert config.mlflow is not None
     assert config.mlflow.model_name == "turboswan-hs-baseline"
@@ -62,7 +63,7 @@ def test_recipe_artifact_preserves_original_toml_and_effective_overrides(tmp_pat
         b'[training]\r\nbatch_size = 2 # starting batch size\r\n'
     )
     recipe_path.write_bytes(original_recipe)
-    config = training.load_config(recipe_path).model_copy(deep=True)
+    config = configuration.load_config(recipe_path).model_copy(deep=True)
     config.training.batch_size = 4
     recipe_path.write_text("# Changed after the recipe was loaded\n")
     artifacts = {}
@@ -81,15 +82,14 @@ def test_recipe_artifact_preserves_original_toml_and_effective_overrides(tmp_pat
     snapshot, artifact_path = log_dict.call_args.args
     assert artifact_path == "metadata/config.json"
     assert snapshot["training"]["batch_size"] == 4
-    assert snapshot["training"]["n_epochs"] == training.TrainingConfig().n_epochs
+    assert snapshot["training"]["n_epochs"] == configuration.TrainingConfig().n_epochs
     assert set(snapshot) == {"data", "run", "augmentation", "model", "training", "mlflow", "comparisons"}
 
 
 def test_tracking_metadata_contains_every_validated_config_value() -> None:
-    from turboswan import training
     from turboswan.mlops.tracking.metadata import flatten_config
 
-    config = training.TrainConfig.model_validate(
+    config = configuration.TrainConfig.model_validate(
         {
             "data": {"source": "/tmp/data", "output_variables": ["hs", "tp"]},
             "run": {"model_dir": "/tmp/models", "model_version": "test"},
@@ -108,11 +108,10 @@ def test_tracking_metadata_contains_every_validated_config_value() -> None:
 def test_tracking_metadata_records_the_local_data_path_without_the_home_folder(
     tmp_path: Path,
 ) -> None:
-    from turboswan import training
     from turboswan.mlops.tracking.metadata import build_run_metadata
 
     data_dir = tmp_path / "local-data"
-    config = training.TrainConfig.model_validate(
+    config = configuration.TrainConfig.model_validate(
         {
             "data": {"source": str(data_dir)},
             "run": {"model_dir": str(tmp_path / "models"), "model_version": "test"},
@@ -169,7 +168,7 @@ def test_config_artifact_abbreviates_paths_without_changing_runtime_config(
     assert snapshot["comparisons"][0]["subdir"] == "."
     assert snapshot["training"] == original["training"]
     assert comparison_config.model_dump(mode="json") == original
-    restored = training.TrainConfig.model_validate(snapshot)
+    restored = configuration.TrainConfig.model_validate(snapshot)
     assert restored.data == comparison_config.data
     assert restored.run == comparison_config.run
     assert restored.comparisons == comparison_config.comparisons
@@ -194,7 +193,7 @@ def test_dataset_sources_record_portable_locations_and_stable_manifests(
         settings = comparison_config.model_dump(mode="json")
         settings["run"]["mode"] = "dnai"
         settings["mlflow"].pop("local_tracking_dir")
-        comparison_config = training.TrainConfig.model_validate(settings)
+        comparison_config = configuration.TrainConfig.model_validate(settings)
     files = [str(tmp_path / "train_data" / "example.tfrecords")]
     with (
         patch("pathlib.Path.home", return_value=tmp_path),
@@ -212,7 +211,7 @@ def test_dataset_sources_record_portable_locations_and_stable_manifests(
     expected_root = "~"
     assert metadata.params["Data - source"] == expected_root
     assert metadata.params["Run - mode"] == mode
-    assert [call.kwargs["source"] for call in from_pandas.call_args_list] == [
+    assert [call.kwargs["source"].uri for call in from_pandas.call_args_list] == [
         f"{expected_root}/train_data", f"{expected_root}/val_data"
     ]
     assert from_pandas.call_args_list[0].args[0]["tfrecord_file"].tolist() == ["example.tfrecords"]
@@ -231,7 +230,7 @@ def test_tfrecord_manifests_persist_selected_file_references(tmp_path: Path) -> 
     from turboswan.mlops.tracking.metadata import recorded_data_source
     from turboswan.mlops.tracking.mlflow import configure_run_tracking, log_tfrecord_inputs
 
-    config = training.TrainConfig.model_validate(
+    config = configuration.TrainConfig.model_validate(
         {
             "data": {"source": str(tmp_path / "data"), "max_tfrecords": 2},
             "run": {"model_dir": str(tmp_path / "models"), "model_version": "test"},
@@ -275,7 +274,7 @@ def test_recipe_labels_are_applied_to_metrics_and_parameters(tmp_path: Path) -> 
     from turboswan.mlops.tracking.metadata import build_run_metadata, default_labels
     from turboswan.mlops.tracking.mlflow import MetricsCallback
 
-    config = training.TrainConfig.model_validate(
+    config = configuration.TrainConfig.model_validate(
         {
             "data": {"source": str(tmp_path), "output_variables": ["hs", "new_field"]},
             "run": {"model_dir": str(tmp_path), "model_version": "test"},
@@ -431,8 +430,8 @@ def test_model_signature_comes_from_the_fitted_model() -> None:
 
 
 @pytest.fixture
-def comparison_config(tmp_path: Path) -> training.TrainConfig:
-    return training.TrainConfig.model_validate(
+def comparison_config(tmp_path: Path) -> configuration.TrainConfig:
+    return configuration.TrainConfig.model_validate(
         {
             "data": {"source": str(tmp_path)},
             "run": {"model_dir": str(tmp_path), "model_version": "test"},
@@ -453,8 +452,8 @@ def comparison_config(tmp_path: Path) -> training.TrainConfig:
 
 def test_local_notebook_recipe_keeps_demo_training_choices() -> None:
     configs = Path(__file__).parents[1] / "configs"
-    base = training.load_config(configs / "demo.toml")
-    local = training.load_config(configs / "demo_mlflow_local.toml")
+    base = configuration.load_config(configs / "demo.toml")
+    local = configuration.load_config(configs / "demo_mlflow_local.toml")
 
     assert base.comparisons == []
     assert base.model_dump(exclude={"comparisons": True, "mlflow": {"experiment_name", "model_name", "description"}}) == local.model_dump(
@@ -485,7 +484,7 @@ def test_local_notebook_recipe_keeps_demo_training_choices() -> None:
     settings = base.model_dump(mode="json")
     settings["run"]["mode"] = "dnai"
     settings["mlflow"].pop("local_tracking_dir", None)
-    platform = training.TrainConfig.model_validate(settings)
+    platform = configuration.TrainConfig.model_validate(settings)
     metadata = build_run_metadata(platform, experiment_name=platform.mlflow.experiment_name)
     assert metadata.params["Run - mode"] == "dnai"
     assert metadata.params["Data - source"] == recorded_data_source(platform, platform.data.data_dir)
@@ -506,12 +505,12 @@ def test_run_mode_rejects_local_tracking_dir_in_dnai_mode(tmp_path: Path) -> Non
         mlflow={"experiment_name": "x", "local_tracking_dir": "/tmp/mlflow"},
     )
     with pytest.raises(ValueError, match="local_tracking_dir only applies"):
-        training.TrainConfig.model_validate(raw)
+        configuration.TrainConfig.model_validate(raw)
 
 
 def test_check_inputs_raises_unless_the_data_folder_exists(tmp_path: Path) -> None:
     data_dir = tmp_path / "data"
-    config = training.TrainConfig.model_validate(_recipe(tmp_path, data={"source": str(data_dir)}))
+    config = configuration.TrainConfig.model_validate(_recipe(tmp_path, data={"source": str(data_dir)}))
     with pytest.raises(FileNotFoundError, match="does not exist"):
         training.check_inputs(config.data)
     data_dir.mkdir()
@@ -546,31 +545,31 @@ subdir = "."
 plots = ["Error map"]
 """
     )
-    recipe = training.load_config(recipe_file)
+    recipe = configuration.load_config(recipe_file)
 
-    assert training.recipe_section(recipe, "data") == (
+    assert configuration.recipe_section(recipe, "data") == (
         f'[data]\n# where the files are\nsource = "{tmp_path}"  # a folder'
     )
-    assert training.recipe_section(recipe, "run").endswith('model_version = "test"')
-    assert training.recipe_section(recipe, "mlflow") == (
+    assert configuration.recipe_section(recipe, "run").endswith('model_version = "test"')
+    assert configuration.recipe_section(recipe, "mlflow") == (
         '[mlflow]\nexperiment_name = "turboswan/test"\n\n'
         "# also set in this recipe: [mlflow.metric_labels]"
     )
-    assert training.recipe_section(recipe, "mlflow.metric_labels") == (
+    assert configuration.recipe_section(recipe, "mlflow.metric_labels") == (
         '[mlflow.metric_labels]\nloss = "Training loss"'
     )
-    both = training.recipe_section(recipe, "comparisons")
+    both = configuration.recipe_section(recipe, "comparisons")
     assert both.count("[[comparisons]]") == 2 and 'name = "second"' in both
-    assert "defaults apply" in training.recipe_section(recipe, "augmentation")
-    training.show_recipe_section(recipe, "run")
+    assert "defaults apply" in configuration.recipe_section(recipe, "augmentation")
+    configuration.show_recipe_section(recipe, "run")
     assert capsys.readouterr().out.startswith("[run]")
     with pytest.raises(ValueError, match="Unknown section"):
-        training.recipe_section(recipe, "nope")
+        configuration.recipe_section(recipe, "nope")
 
 
 def test_recipe_section_needs_a_recipe_file(comparison_config) -> None:
     with pytest.raises(ValueError, match="not loaded from a recipe file"):
-        training.recipe_section(comparison_config, "data")
+        configuration.recipe_section(comparison_config, "data")
 
 
 def test_plain_training_does_not_silently_ignore_plots(comparison_config) -> None:
@@ -760,7 +759,7 @@ def test_tracked_training_logs_maps_in_the_active_run(comparison_config, tmp_pat
     from turboswan.training_mlflow import track_training_run
 
     if model_name is not None:
-        comparison_config.mlflow = training.MLflowConfig.model_validate(
+        comparison_config.mlflow = configuration.MLflowConfig.model_validate(
             {**comparison_config.mlflow.model_dump(), "model_name": model_name}
         )
     (tmp_path / "selected.tfrecords").touch()

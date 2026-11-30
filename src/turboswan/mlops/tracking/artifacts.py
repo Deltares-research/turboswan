@@ -13,6 +13,7 @@ import keras
 import matplotlib.pyplot as plt
 
 from turboswan import training
+from turboswan.core import configuration
 from turboswan.mlops.tracking.metadata import label_names, default_variable_descriptions
 
 def create_training_history_plot(
@@ -41,7 +42,7 @@ def create_training_history_plot(
 
 
 def create_preprocessing_artifacts(
-    config: training.TrainConfig,
+    config: configuration.TrainConfig,
     history: keras.callbacks.History,
     artifact_directory: Path,
     *,

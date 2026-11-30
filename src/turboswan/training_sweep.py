@@ -12,7 +12,7 @@ import logging
 import pathlib
 import re
 
-from turboswan import training
+from turboswan.core import configuration
 from turboswan.mlops.sweeps.blocking.driver import run_sweep
 from turboswan.mlops.sweeps.blocking.executors import RayExecutor, SequentialExecutor
 from turboswan.mlops.sweeps.configuration import load_sweep
@@ -114,7 +114,7 @@ def main(argv: list[str] | None = None) -> int:
 
     sweep_config_path = (args.sweep_config or DEFAULT_SWEEP_CONFIG[args.executor]).resolve()
     sweep, strategy, search_space = load_sweep(sweep_config_path)
-    base_config, recipe_toml = training.load_config_source(
+    base_config, recipe_toml = configuration.load_config_source(
         sweep_config_path.parent / sweep.base_config_toml
     )
     if args.max_concurrent:

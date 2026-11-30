@@ -14,7 +14,7 @@ from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
 
-from turboswan import training
+from turboswan.core.configuration import TrainConfig
 
 # Letters, digits and ``_ . / -`` plus spaces. MLflow also accepts ``:`` outside
 # Windows, but rejects it there, so it is excluded to keep recipes portable.
@@ -33,14 +33,14 @@ def default_labels() -> dict[str, dict[str, str]]:
         return tomllib.load(handle)
 
 
-def default_parameter_labels(config: training.TrainConfig) -> dict[str, str]:
+def default_parameter_labels(config: TrainConfig) -> dict[str, str]:
     """Default parameter labels overlaid with the recipe's own."""
     if config.mlflow is None:
         return {}
     return {**default_labels()["parameter_labels"], **config.mlflow.parameter_labels}
 
 
-def default_variable_descriptions(config: training.TrainConfig) -> dict[str, str]:
+def default_variable_descriptions(config: TrainConfig) -> dict[str, str]:
     """Default variable descriptions overlaid with the recipe's own."""
     if config.mlflow is None:
         return {}
@@ -116,7 +116,7 @@ def portable_path(path: str | Path, *, relative_to: Path | None = None) -> str:
     return str(path)
 
 
-def recorded_config(config: training.TrainConfig) -> dict[str, object]:
+def recorded_config(config: TrainConfig) -> dict[str, object]:
     """Return the recipe as a plain dictionary with portable paths.
 
     This is the version saved to MLflow. The recipe in memory, which training
@@ -137,12 +137,12 @@ def recorded_config(config: training.TrainConfig) -> dict[str, object]:
     return snapshot
 
 
-def recorded_data_source(config: training.TrainConfig, location: Path) -> str:
+def recorded_data_source(config: TrainConfig, location: Path) -> str:
     """Say where a data folder came from, as a shortened local path."""
     return portable_path(location)
 
 
-def flatten_config(config: training.TrainConfig) -> dict[str, ParamValue]:
+def flatten_config(config: TrainConfig) -> dict[str, ParamValue]:
     """Turn the recipe into a flat list of settings that MLflow can store.
 
     MLflow parameters are single name/value pairs, but the recipe is nested.
@@ -193,7 +193,7 @@ def tfrecord_manifest_digest(files: Iterable[str]) -> str:
 
 
 def build_run_metadata(
-    config: training.TrainConfig,
+    config: TrainConfig,
     *,
     experiment_name: str,
     run_name: str | None = None,

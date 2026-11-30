@@ -48,7 +48,7 @@ def test_sweep_links_ranked_trials_to_one_parent_run(
         )
 
     monkeypatch.setattr(
-        "turboswan.mlops.sweeps.trial.track_training_run",
+        "turboswan.training_mlflow.track_training_run",
         fake_track_training_run,
     )
     search = FixedSearch()

@@ -7,7 +7,7 @@ from deltares_ai_platform_sdk.mlflow_utils import register_model_from_run
 from mlflow.entities import Param, RunTag
 from mlflow.tracking import MlflowClient
 
-from turboswan import training
+from turboswan.core.configuration import MLflowConfig, TrainConfig
 from turboswan.mlops.sweeps.configuration import (
 	Categorical,
 	Distribution,
@@ -16,7 +16,7 @@ from turboswan.mlops.sweeps.configuration import (
 )
 from turboswan.mlops.sweeps.search import SearchStrategy
 from turboswan.mlops.sweeps.trial import failed_trial
-from turboswan.mlops.tracking.mlflow import configure_run_tracking
+from turboswan.mlops.tracking.configuration import configure_run_tracking
 
 log = logging.getLogger(__name__)
 
@@ -48,9 +48,9 @@ def score(outcome: dict, overrides: dict, config_index: int, selection_metric: s
 	return result, value
 
 
-def configure_tracking(base_config: dict) -> tuple[training.MLflowConfig, str]:
+def configure_tracking(base_config: dict) -> tuple[MLflowConfig, str]:
 	"""Select the sweep's MLflow tracking; return the base config's [mlflow] section and the tracking URI."""
-	validated = training.TrainConfig.model_validate(base_config)
+	validated = TrainConfig.model_validate(base_config)
 	mlflow_config = validated.mlflow
 	if mlflow_config is None:
 		raise ValueError("the sweep's base config needs an [mlflow] section")
