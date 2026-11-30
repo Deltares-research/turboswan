@@ -8,14 +8,15 @@ import mlflow
 import mlflow.keras as mlflow_keras
 
 from turboswan import training
+from turboswan.core import configuration
 from turboswan.mlops.tracking.comparisons import log_comparisons, validate_comparisons
+from turboswan.mlops.tracking.configuration import configure_run_tracking
 from turboswan.mlops.tracking.metadata import (
     build_run_metadata,
 )
 from turboswan.mlops.tracking.mlflow import (
     MetricsCallback,
     build_model_signature,
-    configure_run_tracking,
     log_preprocessing_artifacts,
     log_tfrecord_inputs,
 )
@@ -41,7 +42,7 @@ class TrackedTrainingResult:
 
 
 def track_training_run(
-    config: training.TrainConfig,
+    config: configuration.TrainConfig,
     *,
     nested: bool = False,
     variable_descriptions: Mapping[str, str] | None = None,
@@ -132,4 +133,4 @@ def track_training_run(
 
 
 if __name__ == "__main__":
-    track_training_run(training.load_config(training.get_config_path()))
+    track_training_run(configuration.load_config(configuration.get_config_path()))

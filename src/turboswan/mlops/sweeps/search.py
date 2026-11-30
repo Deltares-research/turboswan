@@ -13,6 +13,7 @@ from typing import Protocol, runtime_checkable
 
 from deltares_ai_platform_sdk import optuna_utils
 
+from turboswan.core.configuration import read_dotted
 from turboswan.mlops.sweeps.configuration import (
     Categorical,
     Distribution,
@@ -22,7 +23,6 @@ from turboswan.mlops.sweeps.configuration import (
     SweepConfig,
     sample_one,
 )
-from turboswan.training import read_dotted
 
 log = logging.getLogger(__name__)
 

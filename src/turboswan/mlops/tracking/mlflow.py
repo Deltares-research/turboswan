@@ -8,22 +8,24 @@ validation criteria.
 import tempfile
 from collections.abc import Mapping
 from pathlib import Path
-from typing import Literal
 
 import keras
 import mlflow
 import numpy as np
 import pandas as pd
 import tensorflow as tf
-from deltares_ai_platform_sdk.mlflow_utils import configure_tracking
 from mlflow.data.pandas_dataset import from_pandas
 from mlflow.data.sources import LocalArtifactDatasetSource
 from mlflow.models.signature import ModelSignature
-from mlflow.tracking import MlflowClient
 from mlflow.types.schema import Schema, TensorSpec
 
 from turboswan import training
+from turboswan.core import configuration
 from turboswan.mlops.tracking.artifacts import create_preprocessing_artifacts
+from turboswan.mlops.tracking.configuration import (
+    configure_local_tracking as configure_local_tracking,
+    configure_run_tracking as configure_run_tracking,
+)
 from turboswan.mlops.tracking.metadata import (
     label_names,
     portable_path,
@@ -32,59 +34,6 @@ from turboswan.mlops.tracking.metadata import (
     tfrecord_manifest_digest,
     validate_identifiers,
 )
-
-
-# TODO: add functionality of configure_local_tracking/configure_run_tracking to sdk's configure_tracking
-def configure_local_tracking(experiment_name: str, tracking_dir: Path) -> str:
-    """Create or select a local SQLite-backed MLflow experiment.
-
-    Args:
-        experiment_name: Name used to group comparable local runs.
-        tracking_dir: Directory that will contain ``mlflow.db`` and the
-            experiment's ``artifacts`` directory.
-
-    Returns:
-        SQLite MLflow tracking URI for the selected experiment.
-    """
-    tracking_dir = tracking_dir.expanduser().resolve()
-    tracking_dir.mkdir(parents=True, exist_ok=True)
-    artifact_dir = tracking_dir / "artifacts"
-    artifact_dir.mkdir(exist_ok=True)
-    # Run settings, metrics and tags live in one SQLite file; larger files
-    # (plots, the model) are stored as ordinary files in ``artifacts/``.
-    tracking_uri = f"sqlite:///{tracking_dir / 'mlflow.db'}"
-    mlflow.set_tracking_uri(tracking_uri)
-    client = MlflowClient(tracking_uri)
-    # The artifact location can only be chosen when an experiment is first
-    # created, so look it up first rather than creating it every time.
-    if client.get_experiment_by_name(experiment_name) is None:
-        client.create_experiment(
-            experiment_name, artifact_location=artifact_dir.as_uri()
-        )
-    mlflow.set_experiment(experiment_name)
-    return tracking_uri
-
-
-def configure_run_tracking(
-    experiment_name: str,
-    *,
-    mode: Literal["dnai", "local"] = "dnai",
-    local_tracking_dir: Path | None = None,
-) -> str:
-    """Select Data & AI platform or local MLflow tracking for one training run.
-
-    ``mode`` is the recipe's ``run.mode``. ``"dnai"`` uses the platform tracking
-    URI and injected credentials. ``"local"`` uses a SQLite database in
-    ``local_tracking_dir``, defaulting to ``~/turboswan/mlflow``.
-    """
-    if mode == "dnai":
-        return configure_tracking(experiment_name)
-    if mode == "local":
-        return configure_local_tracking(
-            experiment_name,
-            local_tracking_dir or Path.home() / "turboswan" / "mlflow",
-        )
-    raise ValueError("mode must be either 'dnai' or 'local'")
 
 
 class MetricsCallback(keras.callbacks.Callback):
@@ -138,7 +87,7 @@ def build_model_signature(model: keras.Model) -> ModelSignature:
     return ModelSignature(inputs=inputs, outputs=outputs)
 
 
-def log_tfrecord_inputs(config: training.TrainConfig) -> None:
+def log_tfrecord_inputs(config: configuration.TrainConfig) -> None:
     """Record which data files a run used, as MLflow dataset inputs.
 
     MLflow does not store the data itself. Dataset inputs hold the folder,
@@ -179,7 +128,7 @@ def log_tfrecord_inputs(config: training.TrainConfig) -> None:
 
 
 def log_preprocessing_artifacts(
-    config: training.TrainConfig,
+    config: configuration.TrainConfig,
     history: keras.callbacks.History,
     *,
     variable_descriptions: Mapping[str, str] | None = None,

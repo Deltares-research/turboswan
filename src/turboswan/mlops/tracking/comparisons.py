@@ -14,11 +14,12 @@ import mlflow
 import numpy as np
 
 from turboswan import training
+from turboswan.core import configuration
 from turboswan.core import create_datasets
 from turboswan.mlops.tracking.metadata import label_names, default_parameter_labels
 
 
-def validate_comparisons(config: training.TrainConfig) -> None:
+def validate_comparisons(config: configuration.TrainConfig) -> None:
     """Check the comparison folders exist and have data, before training starts.
 
     Run first so that a typo in a comparison path is reported immediately,
@@ -42,7 +43,7 @@ def validate_comparisons(config: training.TrainConfig) -> None:
         training.list_tfrecords(directory, None)
 
 
-def log_comparisons(config: training.TrainConfig, model: keras.Model) -> None:
+def log_comparisons(config: configuration.TrainConfig, model: keras.Model) -> None:
     """Plot SWAN minus TurboSWAN wave height for one example per comparison.
 
     For each comparison folder this takes the first example in the first shard,
