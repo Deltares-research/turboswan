@@ -134,3 +134,5 @@ The standard data layout is:
 `mlflow.local_tracking_dir` is rejected in dnai mode with an error.
 
 Changing the model architecture or data meaning is a scientific change and should be agreed with the TurboSWAN researchers.
+
+GPU benchmarking and profiling (the benchmark runner, Slurm launcher and Nsight Systems analysis) live in the separate `turboswan-gpu` repository, not here. The training speed settings stay here: `training.jit_compile` and the dense residual shortcut in `TurboSwanModel.py`.

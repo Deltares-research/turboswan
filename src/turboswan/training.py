@@ -144,6 +144,31 @@ def build_model(
     )
 
 
+def compile_model(
+    model_builder: TurboSwanModel.TurboSwanModel, training_cfg: configuration.TrainingConfig
+) -> keras.Model:
+    """Prepare the built model for training, using the recipe's usual calculations.
+
+    Combine masked loss (ignoring invalid cells), Adam and a decaying learning
+    rate. steps_per_execution groups batches into Keras calls. Use the selected
+    GPU strategy scope; return the same model, ready to fit, without training
+    or output callbacks.
+    """
+    model = model_builder.model
+    lr_schedule = keras.optimizers.schedules.ExponentialDecay(
+        initial_learning_rate=training_cfg.learning_rate,
+        decay_steps=training_cfg.lr_decay_steps,
+        decay_rate=training_cfg.lr_decay_rate,
+    )
+    model.compile(
+        loss=model_builder.masked_loss(),
+        optimizer=keras.optimizers.Adam(learning_rate=lr_schedule),
+        steps_per_execution=training_cfg.steps_per_execution,
+        jit_compile=training_cfg.jit_compile,
+    )
+    return model
+
+
 def build_callbacks(run_cfg: configuration.RunConfig, output_dir: pathlib.Path) -> list:
     callbacks = []
     model_version = run_cfg.model_version
@@ -210,21 +235,7 @@ def run_training(
     strategy = get_strategy()
     with strategy.scope():
         model_builder = build_model(model_cfg, data_cfg, min_max_ds)
-        model = model_builder.model
-        loss = model_builder.masked_loss()
-
-        lr_schedule = keras.optimizers.schedules.ExponentialDecay(
-            initial_learning_rate=training_cfg.learning_rate,
-            decay_steps=training_cfg.lr_decay_steps,
-            decay_rate=training_cfg.lr_decay_rate,
-        )
-        opt = keras.optimizers.Adam(learning_rate=lr_schedule)
-
-        model.compile(
-            loss=loss,
-            optimizer=opt,
-            steps_per_execution=training_cfg.steps_per_execution,
-        )
+        model = compile_model(model_builder, training_cfg)
 
         callbacks = build_callbacks(run_cfg, output_dir)
         if extra_callbacks:

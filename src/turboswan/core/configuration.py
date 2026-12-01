@@ -76,6 +76,7 @@ class TrainingConfig(_Section):
     steps_per_epoch: PositiveInt | None = None
     validation_steps: PositiveInt | None = None
     steps_per_execution: PositiveInt = 1
+    jit_compile: bool | Literal["auto"] = True
     verbose: int = 2
 
 
