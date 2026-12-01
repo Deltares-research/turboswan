@@ -9,10 +9,22 @@ from tensorflow.keras.layers import (
     Conv2D,
     Conv2DTranspose,
     Cropping2D,
+    Dense,
     Dropout,
     UpSampling2D,
     ZeroPadding2D,
 )
+
+
+def channel_shortcut(x, width):
+    """Residual shortcut that changes the channel count.
+
+    A 1x1 convolution is a per-pixel matrix multiply over channels, so Dense on the
+    channels-last tensor is the same function (same weights, same initialisation).
+    Under XLA the 1x1 Conv2D weight gradient became a 481x421-window cuDNN conv that
+    took 83 ms per step on 3 blocks; the Dense gradient is a plain matmul.
+    """
+    return x if x.shape[-1] == width else Dense(width)(x)
 
 
 class TurboSwanModel:
@@ -39,8 +51,7 @@ class TurboSwanModel:
 
     def ResidualBlock(self, width):
         def apply(x):
-            input_width = x.shape[-1]
-            residual = x if input_width == width else Conv2D(width, kernel_size=1)(x)
+            residual = channel_shortcut(x, width)
             x = BatchNormalization()(x)
             x = Conv2D(width, kernel_size=self.k, padding="same")(x)
             x = BatchNormalization()(x)
@@ -54,8 +65,7 @@ class TurboSwanModel:
 
     def ResidualBlockTranspose(self, width):
         def apply(x):
-            input_width = x.shape[-1]
-            residual = x if input_width == width else Conv2D(width, kernel_size=1)(x)
+            residual = channel_shortcut(x, width)
             x = BatchNormalization()(x)
             x = Conv2DTranspose(width, kernel_size=self.k, padding="same")(x)
             x = BatchNormalization()(x)
