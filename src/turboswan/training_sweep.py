@@ -17,7 +17,7 @@ from turboswan.mlops.sweeps.blocking.driver import run_sweep
 from turboswan.mlops.sweeps.blocking.executors import RayExecutor, SequentialExecutor
 from turboswan.mlops.sweeps.configuration import load_sweep
 from turboswan.mlops.sweeps.stepped.driver import cancel_sweep, step_sweep
-from turboswan.mlops.sweeps.stepped.executors import LocalProcessExecutor, SlurmExecutor
+from turboswan.mlops.sweeps.stepped.executors import LocalProcessExecutor, SlurmExecutor, SlurmSettings
 
 PROJECT_DIR = pathlib.Path(__file__).resolve().parents[2]
 SWEEPS_DIR = PROJECT_DIR / "configs" / "sweeps"
@@ -35,7 +35,6 @@ NOT_FINISHED = 75  # EX_TEMPFAIL; keeps an unfinished sweep distinct from a cras
 EXECUTOR_FLAGS = {
     "cpus_per_trial": ("--cpus-per-trial", ("ray",)),
     "gpus_per_trial": ("--gpus-per-trial", ("ray",)),
-    "slurm_host": ("--slurm-host", STEPPED_EXECUTORS),
     "state_path": ("--state-path", STEPPED_EXECUTORS),
 }
 
@@ -87,7 +86,6 @@ def main(argv: list[str] | None = None) -> int:
         type=float,
         help="ray only; fractional values are allowed, e.g. 0.5 to pack two trials per GPU (default: 0).",
     )
-    parser.add_argument("--slurm-host", help="SSH host to submit to (required for --executor slurm).")
     parser.add_argument(
         "--state-path",
         type=pathlib.Path,
@@ -105,8 +103,6 @@ def main(argv: list[str] | None = None) -> int:
     for dest, (flag, executors) in EXECUTOR_FLAGS.items():
         if getattr(args, dest) is not None and args.executor not in executors:
             parser.error(f"{flag} only applies to --executor {' or '.join(executors)}")
-    if args.executor == "slurm" and not args.slurm_host:
-        parser.error("--executor slurm requires --slurm-host")
     if args.sweep_id is None:
         if args.executor in STEPPED_EXECUTORS:
             parser.error("--sweep-id is required for --executor slurm or local-process (it keys the resumable state)")
@@ -126,7 +122,7 @@ def main(argv: list[str] | None = None) -> int:
         state_path = args.state_path or pathlib.Path.home() / "turboswan" / "sweeps" / f"{sweep_id}.json"
         state_path.parent.mkdir(parents=True, exist_ok=True)
         if args.executor == "slurm":
-            executor = SlurmExecutor(host=args.slurm_host)
+            executor = SlurmExecutor(SlurmSettings(), sweep_id)
         else:
             executor = LocalProcessExecutor(state_path.with_suffix(""))
         if args.cancel:
