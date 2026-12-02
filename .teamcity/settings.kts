@@ -1,6 +1,7 @@
 import jetbrains.buildServer.configs.kotlin.*
 import jetbrains.buildServer.configs.kotlin.projectFeatures.dockerRegistry
 import buildTypes.BuildTrainingImage
+import buildTypes.DeployTrainingImage
 
 
 version = "2026.2"
@@ -8,6 +9,7 @@ version = "2026.2"
 project {
 
     buildType(BuildTrainingImage)
+    buildType(DeployTrainingImage)
 
     params {
         param("env.UV_INDEX_PYTHON_INTERNAL_USERNAME", "rtdjvryc")
