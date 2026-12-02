@@ -1,7 +1,6 @@
 package buildTypes
 
 import jetbrains.buildServer.configs.kotlin.*
-import jetbrains.buildServer.configs.kotlin.buildFeatures.sshAgent
 import jetbrains.buildServer.configs.kotlin.buildSteps.script
 
 object DeployTrainingImage : BuildType({
@@ -15,11 +14,9 @@ object DeployTrainingImage : BuildType({
         param("env.IMAGE_TAG", "dev-0.1.0-fab4c90")
         param("env.SIF_PATH", "%teamcity.build.tempDir%/turboswan-training-%env.IMAGE_TAG%.sif")
         param("env.SCP_HOST", "surf.snellius.nl")
-        text("env.SCP_USER", "", label = "SSH username", display = ParameterDisplay.PROMPT,
-            regex = "[A-Za-z0-9_][A-Za-z0-9_.-]*", validationMessage = "Enter the destination SSH username.")
+        param("env.SCP_USER", DslContext.getParameter("scp_username"))
+        password("env.SSHPASS", DslContext.getParameter("scp_password"))
         param("env.SCP_DIRECTORY", "/projects/prjs1027/apptainer")
-        text("SSH_KEY_NAME", "", label = "TeamCity uploaded SSH key name",
-            display = ParameterDisplay.PROMPT, allowEmpty = false)
         param("env.APPTAINER_DOCKER_USERNAME", "robot${'$'}turboswan+teamcity")
         password("env.APPTAINER_DOCKER_PASSWORD", "credentialsJSON:23ce9e20-1815-4518-9260-6e3fae770113")
     }
@@ -45,16 +42,10 @@ object DeployTrainingImage : BuildType({
                 #!/usr/bin/env bash
                 set -euo pipefail
                 echo "Uploading ${'$'}SIF_PATH to ${'$'}SCP_HOST:${'$'}SCP_DIRECTORY"
-                scp -B -o StrictHostKeyChecking=yes \
+                sshpass -e scp -o StrictHostKeyChecking=yes \
                     "${'$'}SIF_PATH" \
                     "${'$'}SCP_USER@${'$'}SCP_HOST:${'$'}{SCP_DIRECTORY%/}/"
             """.trimIndent()
-        }
-    }
-
-    features {
-        sshAgent {
-            teamcitySshKey = "%SSH_KEY_NAME%"
         }
     }
 
