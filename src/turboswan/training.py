@@ -153,6 +153,11 @@ def compile_model(
     rate. steps_per_execution groups batches into Keras calls. Use the selected
     GPU strategy scope; return the same model, ready to fit, without training
     or output callbacks.
+
+    With jit_compile on one GPU, Keras compiles the whole train step. That fails
+    under MirroredStrategy with several GPUs (variables live on different
+    devices), so there only the model's forward call is compiled with XLA; the
+    gradient sum and optimizer step stay uncompiled (MLPS-281).
     """
     model = model_builder.model
     lr_schedule = keras.optimizers.schedules.ExponentialDecay(
@@ -160,12 +165,23 @@ def compile_model(
         decay_steps=training_cfg.lr_decay_steps,
         decay_rate=training_cfg.lr_decay_rate,
     )
+    compile_forward_call_only = (
+        training_cfg.jit_compile and tf.distribute.get_strategy().num_replicas_in_sync > 1
+    )
     model.compile(
         loss=model_builder.masked_loss(),
         optimizer=keras.optimizers.Adam(learning_rate=lr_schedule),
         steps_per_execution=training_cfg.steps_per_execution,
-        jit_compile=training_cfg.jit_compile,
+        jit_compile=training_cfg.jit_compile and not compile_forward_call_only,
     )
+    if compile_forward_call_only:
+        call = model.call
+
+        @tf.function(jit_compile=True)
+        def compiled(inputs, training):
+            return call(inputs, training=training)
+
+        model.call = lambda inputs, training=None, **kwargs: compiled(inputs, bool(training))
     return model
 
 
