@@ -154,10 +154,11 @@ def compile_model(
     GPU strategy scope; return the same model, ready to fit, without training
     or output callbacks.
 
-    With jit_compile on one GPU, Keras compiles the whole train step. That fails
-    under MirroredStrategy with several GPUs (variables live on different
-    devices), so there only the model's forward call is compiled with XLA; the
-    gradient sum and optimizer step stay uncompiled (MLPS-281).
+    On one GPU, jit_compile lets XLA (a compiler that fuses many small GPU operations into
+    fewer, faster ones) compile the whole training step. That fails under MirroredStrategy on
+    several GPUs, because each replica's variables live on a different device. There only
+    the forward call (the pass that computes predictions) is compiled; gradients and weight
+    updates run as usual.
     """
     model = model_builder.model
     lr_schedule = keras.optimizers.schedules.ExponentialDecay(
@@ -181,6 +182,7 @@ def compile_model(
         def compiled(inputs, training):
             return call(inputs, training=training)
 
+        # Keras layers such as Dropout and BatchNormalization need `training` as a plain bool
         model.call = lambda inputs, training=None, **kwargs: compiled(inputs, bool(training))
     return model
 

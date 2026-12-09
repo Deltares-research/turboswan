@@ -26,9 +26,8 @@ def get_dataset(
 ):
     """return a tfrecord dataset with all tfrecord files
 
-    Files are read by 4 readers at once, so samples of different files are
-    interleaved and their order can differ between runs. A single reader topped
-    out at about 37 samples/s on 4 A100 GPUs (MLPS-281).
+    Files are read by 4 readers in parallel instead of one after another, which keeps the
+    GPUs fed. As a result the sample order can vary between runs.
     """
     dataset = tf.data.TFRecordDataset(files, num_parallel_reads=4)
     dataset = dataset.map(
