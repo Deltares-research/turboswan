@@ -22,6 +22,7 @@ dependencies = [
     "pillow>=13.0.0",
     "certifi>=2026.10.19",
     "ipykernel",
+    "psycopg[binary]>=3.3.10",
 ]
 
 [project.optional-dependencies]
