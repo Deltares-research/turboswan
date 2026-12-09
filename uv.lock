@@ -279,6 +279,57 @@ wheels = [
 ]
 
 [[package]]
+name = "bcrypt"
+version = "5.1.0"
+source = { registry = "https://internal-artifacts.deltares.nl/repository/python-internal/simple/" }
+sdist = { url = "https://internal-artifacts.deltares.nl/repository/python-internal/packages/bcrypt/5.1.0/bcrypt-5.1.0.tar.gz", hash = "sha256:2af663381d5f8846b05b05b375ec6f86f6d483990f4b902e95cf287ed86a8e77", size = 23787, upload-time = "2026-12-01T23:06:15.407Z" }
+wheels = [
+    { url = "https://internal-artifacts.deltares.nl/repository/python-internal/packages/bcrypt/5.1.0/bcrypt-5.1.0-cp314-cp314t-macosx_11_0_arm64.whl", hash = "sha256:1257143a8f62de7662780e24ff4a982f21ac7eda32e55c534d18ceecb5054a7d", size = 223970, upload-time = "2026-12-01T23:05:09.859Z" },
+    { url = "https://internal-artifacts.deltares.nl/repository/python-internal/packages/bcrypt/5.1.0/bcrypt-5.1.0-cp314-cp314t-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:b33999b312607c3f6a2c3bc0433627ee2cc344963ae7cebc44b498a635179c27", size = 256649, upload-time = "2026-12-01T23:05:11.629Z" },
+    { url = "https://internal-artifacts.deltares.nl/repository/python-internal/packages/bcrypt/5.1.0/bcrypt-5.1.0-cp314-cp314t-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:47ce523a558766795d047deae0f217264620bd2a2ea267fad4253821dbfaf698", size = 257981, upload-time = "2026-12-01T23:05:13.039Z" },
+    { url = "https://internal-artifacts.deltares.nl/repository/python-internal/packages/bcrypt/5.1.0/bcrypt-5.1.0-cp314-cp314t-manylinux_2_28_aarch64.whl", hash = "sha256:088f061aa74280dae264c12aa4cc15fce2fd68cc5ffc140bc236cfbfbaf77951", size = 257675, upload-time = "2026-12-01T23:05:14.405Z" },
+    { url = "https://internal-artifacts.deltares.nl/repository/python-internal/packages/bcrypt/5.1.0/bcrypt-5.1.0-cp314-cp314t-manylinux_2_28_x86_64.whl", hash = "sha256:236b3d3bfd6dba1ad0caacca18742db57b855a6c56c791c28ffe72f412b4fa2a", size = 258221, upload-time = "2026-12-01T23:05:16.095Z" },
+    { url = "https://internal-artifacts.deltares.nl/repository/python-internal/packages/bcrypt/5.1.0/bcrypt-5.1.0-cp314-cp314t-manylinux_2_31_armv7l.whl", hash = "sha256:a8f74ea738f1a972397f3a073f8036f5ea8b1dc10f60feb1b9798576256bf7ae", size = 277105, upload-time = "2026-12-01T23:05:17.624Z" },
+    { url = "https://internal-artifacts.deltares.nl/repository/python-internal/packages/bcrypt/5.1.0/bcrypt-5.1.0-cp314-cp314t-manylinux_2_34_aarch64.whl", hash = "sha256:683440259772001f822fb7fe43c9f22a4ef40f044a018923dcd40b36a782f3af", size = 257448, upload-time = "2026-12-01T23:05:19.27Z" },
+    { url = "https://internal-artifacts.deltares.nl/repository/python-internal/packages/bcrypt/5.1.0/bcrypt-5.1.0-cp314-cp314t-manylinux_2_34_x86_64.whl", hash = "sha256:ce574cba34282a0df81c6310dcbf9cc6fe161f8b5620f6166590b15471bda4e4", size = 257855, upload-time = "2026-12-01T23:05:20.654Z" },
+    { url = "https://internal-artifacts.deltares.nl/repository/python-internal/packages/bcrypt/5.1.0/bcrypt-5.1.0-cp314-cp314t-musllinux_1_2_aarch64.whl", hash = "sha256:f01707635525780669cd74d9e2dd0e0cd1c31c35bcf0bd6792852aad0da86ae2", size = 324400, upload-time = "2026-12-01T23:05:22.105Z" },
+    { url = "https://internal-artifacts.deltares.nl/repository/python-internal/packages/bcrypt/5.1.0/bcrypt-5.1.0-cp314-cp314t-musllinux_1_2_x86_64.whl", hash = "sha256:fc53cd712d3146ad91d9977e279fc9c953f728b7945416e33f76df8a94d54910", size = 338983, upload-time = "2026-12-01T23:05:23.542Z" },
+    { url = "https://internal-artifacts.deltares.nl/repository/python-internal/packages/bcrypt/5.1.0/bcrypt-5.1.0-cp314-cp314t-win32.whl", hash = "sha256:6af0425b0053453aa8adce6de4ececdb4f7fd42bbc0952c31ffed4267667f364", size = 146569, upload-time = "2026-12-01T23:05:25.032Z" },
+    { url = "https://internal-artifacts.deltares.nl/repository/python-internal/packages/bcrypt/5.1.0/bcrypt-5.1.0-cp314-cp314t-win_amd64.whl", hash = "sha256:05bc6d3286cead22e7d7dbeecf92b9ba083d491fb11da7ea65a3bab7ce6f76fa", size = 144469, upload-time = "2026-12-01T23:05:26.569Z" },
+    { url = "https://internal-artifacts.deltares.nl/repository/python-internal/packages/bcrypt/5.1.0/bcrypt-5.1.0-cp314-cp314t-win_arm64.whl", hash = "sha256:f304b0d2fb3aa7db7ca10c8703197668e3686c51ddfd6df3a5bbe2072c3cebe4", size = 141589, upload-time = "2026-12-01T23:05:28.099Z" },
+    { url = "https://internal-artifacts.deltares.nl/repository/python-internal/packages/bcrypt/5.1.0/bcrypt-5.1.0-cp315-abi3.abi3t-macosx_11_0_arm64.whl", hash = "sha256:4f6ab4e0925b89f90e17a23ac0db458b878672b571de6f174a6071421a6907e5", size = 223613, upload-time = "2026-12-01T23:05:29.774Z" },
+    { url = "https://internal-artifacts.deltares.nl/repository/python-internal/packages/bcrypt/5.1.0/bcrypt-5.1.0-cp315-abi3.abi3t-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:b19ba89098191de247dba905857c4cf7f1cbac85fe830aeb47d910b49d44a1a6", size = 256633, upload-time = "2026-12-01T23:05:31.806Z" },
+    { url = "https://internal-artifacts.deltares.nl/repository/python-internal/packages/bcrypt/5.1.0/bcrypt-5.1.0-cp315-abi3.abi3t-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:3a6ec9d0f7252345a9eb48b6b635708171b26f20791d7ee7dc3ee958d3a3d3b0", size = 257734, upload-time = "2026-12-01T23:05:33.37Z" },
+    { url = "https://internal-artifacts.deltares.nl/repository/python-internal/packages/bcrypt/5.1.0/bcrypt-5.1.0-cp315-abi3.abi3t-manylinux_2_28_aarch64.whl", hash = "sha256:540cfbf562d7adfc01e4902994c253903d833bdad492e6e09994994f653019ed", size = 257494, upload-time = "2026-12-01T23:05:34.802Z" },
+    { url = "https://internal-artifacts.deltares.nl/repository/python-internal/packages/bcrypt/5.1.0/bcrypt-5.1.0-cp315-abi3.abi3t-manylinux_2_28_x86_64.whl", hash = "sha256:2cbd0443b01716ec6e4843a189cfad35de62d1085d199d34cc3b0edbe07a1fbb", size = 258001, upload-time = "2026-12-01T23:05:36.237Z" },
+    { url = "https://internal-artifacts.deltares.nl/repository/python-internal/packages/bcrypt/5.1.0/bcrypt-5.1.0-cp315-abi3.abi3t-manylinux_2_31_armv7l.whl", hash = "sha256:e81d3d5bf4609b108c6a47b4d0b673e009a3cb3d3262e2db3cf659ac26ed0fc5", size = 276367, upload-time = "2026-12-01T23:05:37.79Z" },
+    { url = "https://internal-artifacts.deltares.nl/repository/python-internal/packages/bcrypt/5.1.0/bcrypt-5.1.0-cp315-abi3.abi3t-manylinux_2_34_aarch64.whl", hash = "sha256:fb7b3401321344a9516bca01054cb21c053df695ddd1dfe966e77368cf758242", size = 257255, upload-time = "2026-12-01T23:05:39.113Z" },
+    { url = "https://internal-artifacts.deltares.nl/repository/python-internal/packages/bcrypt/5.1.0/bcrypt-5.1.0-cp315-abi3.abi3t-manylinux_2_34_x86_64.whl", hash = "sha256:fccf7eba8e03af36a77895b9e321aaadac745b5b265fd1a6c571ab1c584819fe", size = 257652, upload-time = "2026-12-01T23:05:40.675Z" },
+    { url = "https://internal-artifacts.deltares.nl/repository/python-internal/packages/bcrypt/5.1.0/bcrypt-5.1.0-cp315-abi3.abi3t-musllinux_1_2_aarch64.whl", hash = "sha256:94d3ea7f564708a9f8fe462efd4066c8373a111ee341f1a7ee292f37c7856fce", size = 324335, upload-time = "2026-12-01T23:05:42.503Z" },
+    { url = "https://internal-artifacts.deltares.nl/repository/python-internal/packages/bcrypt/5.1.0/bcrypt-5.1.0-cp315-abi3.abi3t-musllinux_1_2_x86_64.whl", hash = "sha256:d497c73675042f02e5efe964001a333f4a914a4dd5aede5917920d3bbfb9bfd9", size = 338868, upload-time = "2026-12-01T23:05:45.091Z" },
+    { url = "https://internal-artifacts.deltares.nl/repository/python-internal/packages/bcrypt/5.1.0/bcrypt-5.1.0-cp315-abi3.abi3t-win32.whl", hash = "sha256:ffa870f2f875386728501e8d3d3202c47bc99b8e6ce40f37adcb0e480db1cd37", size = 146348, upload-time = "2026-12-01T23:05:46.498Z" },
+    { url = "https://internal-artifacts.deltares.nl/repository/python-internal/packages/bcrypt/5.1.0/bcrypt-5.1.0-cp315-abi3.abi3t-win_amd64.whl", hash = "sha256:4342a19d6587c247ebb5a7f51d10aa55c0c629b8d7eb73cf818feb217c96d0ac", size = 144049, upload-time = "2026-12-01T23:05:47.759Z" },
+    { url = "https://internal-artifacts.deltares.nl/repository/python-internal/packages/bcrypt/5.1.0/bcrypt-5.1.0-cp315-abi3.abi3t-win_arm64.whl", hash = "sha256:9bc45445e51acaf2805a2c71cc0ed49197f81ad7198a2313b41d097e0740613d", size = 141521, upload-time = "2026-12-01T23:05:49.247Z" },
+    { url = "https://internal-artifacts.deltares.nl/repository/python-internal/packages/bcrypt/5.1.0/bcrypt-5.1.0-cp39-abi3-macosx_11_0_arm64.whl", hash = "sha256:124a9bdaad305f845432112ed085e97ade92e37903b3e6e2ed5588290034eec9", size = 232406, upload-time = "2026-12-01T23:05:50.647Z" },
+    { url = "https://internal-artifacts.deltares.nl/repository/python-internal/packages/bcrypt/5.1.0/bcrypt-5.1.0-cp39-abi3-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:43958e9c22d2a89d100aa9c9554e78976cea1e80fe6f08a6d14553523242e6d0", size = 264475, upload-time = "2026-12-01T23:05:52.105Z" },
+    { url = "https://internal-artifacts.deltares.nl/repository/python-internal/packages/bcrypt/5.1.0/bcrypt-5.1.0-cp39-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:ca3a9bbafb9481e6366c4e02f4614dfc9e2fc8fd05182c8f1c18fa0b7b54794a", size = 265384, upload-time = "2026-12-01T23:05:53.523Z" },
+    { url = "https://internal-artifacts.deltares.nl/repository/python-internal/packages/bcrypt/5.1.0/bcrypt-5.1.0-cp39-abi3-manylinux_2_28_aarch64.whl", hash = "sha256:6458880e768f574e4f19b54d45b748a2057060ec6133b2c766e01a1c0593a23c", size = 265442, upload-time = "2026-12-01T23:05:55.122Z" },
+    { url = "https://internal-artifacts.deltares.nl/repository/python-internal/packages/bcrypt/5.1.0/bcrypt-5.1.0-cp39-abi3-manylinux_2_28_x86_64.whl", hash = "sha256:516dda021fffcead050780c5cd1c80093b3ec8450f778bf897226238db444e97", size = 265607, upload-time = "2026-12-01T23:05:56.617Z" },
+    { url = "https://internal-artifacts.deltares.nl/repository/python-internal/packages/bcrypt/5.1.0/bcrypt-5.1.0-cp39-abi3-manylinux_2_31_armv7l.whl", hash = "sha256:94536a823dcbd2656ff9f3b8453d4f393ac49e2634a4dade2c3e95e7bfc8cb79", size = 282573, upload-time = "2026-12-01T23:05:58.042Z" },
+    { url = "https://internal-artifacts.deltares.nl/repository/python-internal/packages/bcrypt/5.1.0/bcrypt-5.1.0-cp39-abi3-manylinux_2_34_aarch64.whl", hash = "sha256:14a693a7c6923afb74ace3a41e248bc4df472e89bd84008cd5e8f97f2bfd0138", size = 265200, upload-time = "2026-12-01T23:05:59.363Z" },
+    { url = "https://internal-artifacts.deltares.nl/repository/python-internal/packages/bcrypt/5.1.0/bcrypt-5.1.0-cp39-abi3-manylinux_2_34_x86_64.whl", hash = "sha256:af2ca94022c194383f2ce348b865b263d9da264e410333126cb3967698f2b638", size = 265347, upload-time = "2026-12-01T23:06:00.808Z" },
+    { url = "https://internal-artifacts.deltares.nl/repository/python-internal/packages/bcrypt/5.1.0/bcrypt-5.1.0-cp39-abi3-musllinux_1_2_aarch64.whl", hash = "sha256:dad6c598951f44e0810aea4e858e220271dd86eed85f1835a39c6ed7214daa37", size = 332035, upload-time = "2026-12-01T23:06:02.258Z" },
+    { url = "https://internal-artifacts.deltares.nl/repository/python-internal/packages/bcrypt/5.1.0/bcrypt-5.1.0-cp39-abi3-musllinux_1_2_x86_64.whl", hash = "sha256:e19a36196219cd287af428f8ad7491314c52fae576587a67a990d9127751bfbd", size = 346668, upload-time = "2026-12-01T23:06:03.878Z" },
+    { url = "https://internal-artifacts.deltares.nl/repository/python-internal/packages/bcrypt/5.1.0/bcrypt-5.1.0-cp39-abi3-win32.whl", hash = "sha256:d7501b1b5b95860bd457a7ece3d6fc2b4350d14d62f12ff5f93d12dc9dafca86", size = 147959, upload-time = "2026-12-01T23:06:05.284Z" },
+    { url = "https://internal-artifacts.deltares.nl/repository/python-internal/packages/bcrypt/5.1.0/bcrypt-5.1.0-cp39-abi3-win_amd64.whl", hash = "sha256:d9e79c79748f58817e1b74dcf9b6d838b6079e4b6a5065bb8a2dd8dcc4e62629", size = 146364, upload-time = "2026-12-01T23:06:07.006Z" },
+    { url = "https://internal-artifacts.deltares.nl/repository/python-internal/packages/bcrypt/5.1.0/bcrypt-5.1.0-cp39-abi3-win_arm64.whl", hash = "sha256:2c192e4c1e740bd145e2bdec244ea1dfba243405c361abcfd7eaf15b2442f226", size = 147254, upload-time = "2026-12-01T23:06:08.225Z" },
+    { url = "https://internal-artifacts.deltares.nl/repository/python-internal/packages/bcrypt/5.1.0/bcrypt-5.1.0-pp312-pypy312_pp80-manylinux_2_28_aarch64.whl", hash = "sha256:352350dfe9ac4923f45fadc50c5fe5563e000b3206bca722b7351fc97aaf472f", size = 259662, upload-time = "2026-12-01T23:06:09.613Z" },
+    { url = "https://internal-artifacts.deltares.nl/repository/python-internal/packages/bcrypt/5.1.0/bcrypt-5.1.0-pp312-pypy312_pp80-manylinux_2_28_x86_64.whl", hash = "sha256:9cedd8db85d3d03ff0445798da4d29d31af67eb8ec993c378d43dcae994aff11", size = 260179, upload-time = "2026-12-01T23:06:10.984Z" },
+    { url = "https://internal-artifacts.deltares.nl/repository/python-internal/packages/bcrypt/5.1.0/bcrypt-5.1.0-pp312-pypy312_pp80-manylinux_2_34_aarch64.whl", hash = "sha256:081f9caee97adbb235767434b2cb810538c15787eb787cca2b359e886f033491", size = 259359, upload-time = "2026-12-01T23:06:12.412Z" },
+    { url = "https://internal-artifacts.deltares.nl/repository/python-internal/packages/bcrypt/5.1.0/bcrypt-5.1.0-pp312-pypy312_pp80-manylinux_2_34_x86_64.whl", hash = "sha256:b9c6d814b1996a97af85871c844cc09d9ad6263d4cb0dc0236689a0a5a8a981c", size = 259898, upload-time = "2026-12-01T23:06:13.86Z" },
+]
+
+[[package]]
 name = "blinker"
 version = "1.9.0"
 source = { registry = "https://internal-artifacts.deltares.nl/repository/python-internal/simple/" }
@@ -802,21 +853,25 @@ wheels = [
 
 [[package]]
 name = "deltares-ai-platform-sdk"
-version = "0.1.0.dev8179130"
+version = "0.1.0.dev8301806"
 source = { registry = "https://internal-artifacts.deltares.nl/repository/aiplatform-python-dev/simple/" }
 dependencies = [
     { name = "boto3" },
+    { name = "jinja2" },
     { name = "kubernetes" },
     { name = "mlflow" },
     { name = "numpy" },
     { name = "optuna" },
     { name = "pandas" },
+    { name = "paramiko" },
+    { name = "pydantic" },
+    { name = "pydantic-settings", extra = ["yaml"] },
     { name = "ray" },
     { name = "scikit-learn" },
 ]
-sdist = { url = "https://internal-artifacts.deltares.nl/repository/aiplatform-python-dev/packages/deltares-ai-platform-sdk/0.1.0.dev8179130/deltares_ai_platform_sdk-0.1.0.dev8179130.tar.gz", hash = "sha256:0ddd3d6365d03aa48af0b1e680e0173cdc07a1643efcc4dda7234d9c1a1da623", size = 15917, upload-time = "2026-11-17T15:56:10.812Z" }
+sdist = { url = "https://internal-artifacts.deltares.nl/repository/aiplatform-python-dev/packages/deltares-ai-platform-sdk/0.1.0.dev8301806/deltares_ai_platform_sdk-0.1.0.dev8301806.tar.gz", hash = "sha256:a5c2ed09fdff25dc2b851a9e518944358860df8385597d57e5122ec21a015ca5", size = 24661, upload-time = "2026-12-09T15:51:38.996Z" }
 wheels = [
-    { url = "https://internal-artifacts.deltares.nl/repository/aiplatform-python-dev/packages/deltares-ai-platform-sdk/0.1.0.dev8179130/deltares_ai_platform_sdk-0.1.0.dev8179130-py3-none-any.whl", hash = "sha256:3fe3e2668956819d403012fb06ec442646e71697ac622cfa2fe44fee152f1c7e", size = 19598, upload-time = "2026-11-17T15:56:10.785Z" },
+    { url = "https://internal-artifacts.deltares.nl/repository/aiplatform-python-dev/packages/deltares-ai-platform-sdk/0.1.0.dev8301806/deltares_ai_platform_sdk-0.1.0.dev8301806-py3-none-any.whl", hash = "sha256:bfa190a4a2e7ab5373185a465fe1d81161e4068c4a31b3c8bad4545568035e19", size = 29902, upload-time = "2026-12-09T15:51:38.952Z" },
 ]
 
 [[package]]
@@ -1282,6 +1337,15 @@ source = { registry = "https://internal-artifacts.deltares.nl/repository/python-
 sdist = { url = "https://internal-artifacts.deltares.nl/repository/python-internal/packages/iniconfig/2.3.1/iniconfig-2.3.1.tar.gz", hash = "sha256:67f4b9c50da0dedf52af349e7749a80a9057a5031199791b906c3bb3ae878960", size = 21209, upload-time = "2026-10-06T22:48:38.076Z" }
 wheels = [
     { url = "https://internal-artifacts.deltares.nl/repository/python-internal/packages/iniconfig/2.3.1/iniconfig-2.3.1-py3-none-any.whl", hash = "sha256:9121e2c1fdb355232495be3194c8dfe87ccc2d5dee45947b78e68f499790d7a7", size = 7552, upload-time = "2026-10-06T22:48:36.959Z" },
+]
+
+[[package]]
+name = "invoke"
+version = "3.0.3"
+source = { registry = "https://internal-artifacts.deltares.nl/repository/python-internal/simple/" }
+sdist = { url = "https://internal-artifacts.deltares.nl/repository/python-internal/packages/invoke/3.0.3/invoke-3.0.3.tar.gz", hash = "sha256:437b6a622223824380bfb4e64f612711a6b648c795f565efc8625af66fb57f0c", size = 343419, upload-time = "2026-04-07T15:17:48.307Z" }
+wheels = [
+    { url = "https://internal-artifacts.deltares.nl/repository/python-internal/packages/invoke/3.0.3/invoke-3.0.3-py3-none-any.whl", hash = "sha256:f11327165e5cbb89b2ad1d88d3292b5113332c43b8553b494da435d6ec6f5053", size = 160958, upload-time = "2026-04-07T15:17:46.875Z" },
 ]
 
 [[package]]
@@ -2634,6 +2698,21 @@ wheels = [
 ]
 
 [[package]]
+name = "paramiko"
+version = "5.1.0"
+source = { registry = "https://internal-artifacts.deltares.nl/repository/python-internal/simple/" }
+dependencies = [
+    { name = "bcrypt" },
+    { name = "cryptography" },
+    { name = "invoke" },
+    { name = "pynacl" },
+]
+sdist = { url = "https://internal-artifacts.deltares.nl/repository/python-internal/packages/paramiko/5.1.0/paramiko-5.1.0.tar.gz", hash = "sha256:239b5f9b2a53006cd54f83cf8495ee742083708ead947882c8dd2786de79f39b", size = 1579549, upload-time = "2026-10-18T02:38:51.931Z" }
+wheels = [
+    { url = "https://internal-artifacts.deltares.nl/repository/python-internal/packages/paramiko/5.1.0/paramiko-5.1.0-py3-none-any.whl", hash = "sha256:d9fe6d67a9d0bbf3eb85b051d26ab850b678c02d060f32915b944e5ca6d0d9e1", size = 211623, upload-time = "2026-10-18T02:38:49.903Z" },
+]
+
+[[package]]
 name = "parso"
 version = "0.8.7"
 source = { registry = "https://internal-artifacts.deltares.nl/repository/python-internal/simple/" }
@@ -3170,12 +3249,67 @@ wheels = [
 ]
 
 [[package]]
+name = "pydantic-settings"
+version = "2.16.4"
+source = { registry = "https://internal-artifacts.deltares.nl/repository/python-internal/simple/" }
+dependencies = [
+    { name = "pydantic" },
+    { name = "python-dotenv" },
+    { name = "typing-extensions" },
+    { name = "typing-inspection" },
+]
+sdist = { url = "https://internal-artifacts.deltares.nl/repository/python-internal/packages/pydantic-settings/2.16.4/pydantic_settings-2.16.4.tar.gz", hash = "sha256:673acf91cd87e608bdebb9fe45796ba643714357299f9484642d5601b145b508", size = 318325, upload-time = "2026-12-03T10:49:00.357Z" }
+wheels = [
+    { url = "https://internal-artifacts.deltares.nl/repository/python-internal/packages/pydantic-settings/2.16.4/pydantic_settings-2.16.4-py3-none-any.whl", hash = "sha256:4847e7bee4579e8cc3c74beb22e462807270811e6aaadb4d07271a481e9daa75", size = 85055, upload-time = "2026-12-03T10:48:59.138Z" },
+]
+
+[package.optional-dependencies]
+yaml = [
+    { name = "pyyaml" },
+]
+
+[[package]]
 name = "pygments"
 version = "2.21.0"
 source = { registry = "https://internal-artifacts.deltares.nl/repository/python-internal/simple/" }
 sdist = { url = "https://internal-artifacts.deltares.nl/repository/python-internal/packages/pygments/2.21.0/pygments-2.21.0.tar.gz", hash = "sha256:610ca751c9bc2492b38eb9a38a7fbc93edbbb2d7182edaf34e66ae493dee5c8c", size = 5005329, upload-time = "2026-08-17T08:02:48.824Z" }
 wheels = [
     { url = "https://internal-artifacts.deltares.nl/repository/python-internal/packages/pygments/2.21.0/pygments-2.21.0-py3-none-any.whl", hash = "sha256:2363c69b61c4a97c838da3b130dcd6468f4848992b21a82f2a63ec34377137d9", size = 1250147, upload-time = "2026-08-17T08:02:44.912Z" },
+]
+
+[[package]]
+name = "pynacl"
+version = "1.6.2"
+source = { registry = "https://internal-artifacts.deltares.nl/repository/python-internal/simple/" }
+dependencies = [
+    { name = "cffi", marker = "platform_python_implementation != 'PyPy'" },
+]
+sdist = { url = "https://internal-artifacts.deltares.nl/repository/python-internal/packages/pynacl/1.6.2/pynacl-1.6.2.tar.gz", hash = "sha256:018494d6d696ae03c7e656e5e74cdfd8ea1326962cc401bcf018f1ed8436811c", size = 3511692, upload-time = "2026-01-01T17:48:10.851Z" }
+wheels = [
+    { url = "https://internal-artifacts.deltares.nl/repository/python-internal/packages/pynacl/1.6.2/pynacl-1.6.2-cp314-cp314t-macosx_10_10_universal2.whl", hash = "sha256:622d7b07cc5c02c666795792931b50c91f3ce3c2649762efb1ef0d5684c81594", size = 390064, upload-time = "2026-01-01T17:31:57.264Z" },
+    { url = "https://internal-artifacts.deltares.nl/repository/python-internal/packages/pynacl/1.6.2/pynacl-1.6.2-cp314-cp314t-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:d071c6a9a4c94d79eb665db4ce5cedc537faf74f2355e4d502591d850d3913c0", size = 809370, upload-time = "2026-01-01T17:31:59.198Z" },
+    { url = "https://internal-artifacts.deltares.nl/repository/python-internal/packages/pynacl/1.6.2/pynacl-1.6.2-cp314-cp314t-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:fe9847ca47d287af41e82be1dd5e23023d3c31a951da134121ab02e42ac218c9", size = 1408304, upload-time = "2026-01-01T17:32:01.162Z" },
+    { url = "https://internal-artifacts.deltares.nl/repository/python-internal/packages/pynacl/1.6.2/pynacl-1.6.2-cp314-cp314t-manylinux_2_26_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:04316d1fc625d860b6c162fff704eb8426b1a8bcd3abacea11142cbd99a6b574", size = 844871, upload-time = "2026-01-01T17:32:02.824Z" },
+    { url = "https://internal-artifacts.deltares.nl/repository/python-internal/packages/pynacl/1.6.2/pynacl-1.6.2-cp314-cp314t-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:44081faff368d6c5553ccf55322ef2819abb40e25afaec7e740f159f74813634", size = 1446356, upload-time = "2026-01-01T17:32:04.452Z" },
+    { url = "https://internal-artifacts.deltares.nl/repository/python-internal/packages/pynacl/1.6.2/pynacl-1.6.2-cp314-cp314t-manylinux_2_34_aarch64.whl", hash = "sha256:a9f9932d8d2811ce1a8ffa79dcbdf3970e7355b5c8eb0c1a881a57e7f7d96e88", size = 826814, upload-time = "2026-01-01T17:32:06.078Z" },
+    { url = "https://internal-artifacts.deltares.nl/repository/python-internal/packages/pynacl/1.6.2/pynacl-1.6.2-cp314-cp314t-manylinux_2_34_x86_64.whl", hash = "sha256:bc4a36b28dd72fb4845e5d8f9760610588a96d5a51f01d84d8c6ff9849968c14", size = 1411742, upload-time = "2026-01-01T17:32:07.651Z" },
+    { url = "https://internal-artifacts.deltares.nl/repository/python-internal/packages/pynacl/1.6.2/pynacl-1.6.2-cp314-cp314t-musllinux_1_2_aarch64.whl", hash = "sha256:3bffb6d0f6becacb6526f8f42adfb5efb26337056ee0831fb9a7044d1a964444", size = 801714, upload-time = "2026-01-01T17:32:09.558Z" },
+    { url = "https://internal-artifacts.deltares.nl/repository/python-internal/packages/pynacl/1.6.2/pynacl-1.6.2-cp314-cp314t-musllinux_1_2_x86_64.whl", hash = "sha256:2fef529ef3ee487ad8113d287a593fa26f48ee3620d92ecc6f1d09ea38e0709b", size = 1372257, upload-time = "2026-01-01T17:32:11.026Z" },
+    { url = "https://internal-artifacts.deltares.nl/repository/python-internal/packages/pynacl/1.6.2/pynacl-1.6.2-cp314-cp314t-win32.whl", hash = "sha256:a84bf1c20339d06dc0c85d9aea9637a24f718f375d861b2668b2f9f96fa51145", size = 231319, upload-time = "2026-01-01T17:32:12.46Z" },
+    { url = "https://internal-artifacts.deltares.nl/repository/python-internal/packages/pynacl/1.6.2/pynacl-1.6.2-cp314-cp314t-win_amd64.whl", hash = "sha256:320ef68a41c87547c91a8b58903c9caa641ab01e8512ce291085b5fe2fcb7590", size = 244044, upload-time = "2026-01-01T17:32:13.781Z" },
+    { url = "https://internal-artifacts.deltares.nl/repository/python-internal/packages/pynacl/1.6.2/pynacl-1.6.2-cp314-cp314t-win_arm64.whl", hash = "sha256:d29bfe37e20e015a7d8b23cfc8bd6aa7909c92a1b8f41ee416bbb3e79ef182b2", size = 188740, upload-time = "2026-01-01T17:32:15.083Z" },
+    { url = "https://internal-artifacts.deltares.nl/repository/python-internal/packages/pynacl/1.6.2/pynacl-1.6.2-cp38-abi3-macosx_10_10_universal2.whl", hash = "sha256:c949ea47e4206af7c8f604b8278093b674f7c79ed0d4719cc836902bf4517465", size = 388458, upload-time = "2026-01-01T17:32:16.829Z" },
+    { url = "https://internal-artifacts.deltares.nl/repository/python-internal/packages/pynacl/1.6.2/pynacl-1.6.2-cp38-abi3-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:8845c0631c0be43abdd865511c41eab235e0be69c81dc66a50911594198679b0", size = 800020, upload-time = "2026-01-01T17:32:18.34Z" },
+    { url = "https://internal-artifacts.deltares.nl/repository/python-internal/packages/pynacl/1.6.2/pynacl-1.6.2-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:22de65bb9010a725b0dac248f353bb072969c94fa8d6b1f34b87d7953cf7bbe4", size = 1399174, upload-time = "2026-01-01T17:32:20.239Z" },
+    { url = "https://internal-artifacts.deltares.nl/repository/python-internal/packages/pynacl/1.6.2/pynacl-1.6.2-cp38-abi3-manylinux_2_26_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:46065496ab748469cdd999246d17e301b2c24ae2fdf739132e580a0e94c94a87", size = 835085, upload-time = "2026-01-01T17:32:22.24Z" },
+    { url = "https://internal-artifacts.deltares.nl/repository/python-internal/packages/pynacl/1.6.2/pynacl-1.6.2-cp38-abi3-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:8a66d6fb6ae7661c58995f9c6435bda2b1e68b54b598a6a10247bfcdadac996c", size = 1437614, upload-time = "2026-01-01T17:32:23.766Z" },
+    { url = "https://internal-artifacts.deltares.nl/repository/python-internal/packages/pynacl/1.6.2/pynacl-1.6.2-cp38-abi3-manylinux_2_34_aarch64.whl", hash = "sha256:26bfcd00dcf2cf160f122186af731ae30ab120c18e8375684ec2670dccd28130", size = 818251, upload-time = "2026-01-01T17:32:25.69Z" },
+    { url = "https://internal-artifacts.deltares.nl/repository/python-internal/packages/pynacl/1.6.2/pynacl-1.6.2-cp38-abi3-manylinux_2_34_x86_64.whl", hash = "sha256:c8a231e36ec2cab018c4ad4358c386e36eede0319a0c41fed24f840b1dac59f6", size = 1402859, upload-time = "2026-01-01T17:32:27.215Z" },
+    { url = "https://internal-artifacts.deltares.nl/repository/python-internal/packages/pynacl/1.6.2/pynacl-1.6.2-cp38-abi3-musllinux_1_2_aarch64.whl", hash = "sha256:68be3a09455743ff9505491220b64440ced8973fe930f270c8e07ccfa25b1f9e", size = 791926, upload-time = "2026-01-01T17:32:29.314Z" },
+    { url = "https://internal-artifacts.deltares.nl/repository/python-internal/packages/pynacl/1.6.2/pynacl-1.6.2-cp38-abi3-musllinux_1_2_x86_64.whl", hash = "sha256:8b097553b380236d51ed11356c953bf8ce36a29a3e596e934ecabe76c985a577", size = 1363101, upload-time = "2026-01-01T17:32:31.263Z" },
+    { url = "https://internal-artifacts.deltares.nl/repository/python-internal/packages/pynacl/1.6.2/pynacl-1.6.2-cp38-abi3-win32.whl", hash = "sha256:5811c72b473b2f38f7e2a3dc4f8642e3a3e9b5e7317266e4ced1fba85cae41aa", size = 227421, upload-time = "2026-01-01T17:32:33.076Z" },
+    { url = "https://internal-artifacts.deltares.nl/repository/python-internal/packages/pynacl/1.6.2/pynacl-1.6.2-cp38-abi3-win_amd64.whl", hash = "sha256:62985f233210dee6548c223301b6c25440852e13d59a8b81490203c3227c5ba0", size = 239754, upload-time = "2026-01-01T17:32:34.557Z" },
+    { url = "https://internal-artifacts.deltares.nl/repository/python-internal/packages/pynacl/1.6.2/pynacl-1.6.2-cp38-abi3-win_arm64.whl", hash = "sha256:834a43af110f743a754448463e8fd61259cd4ab5bbedcf70f9dabad1d28a394c", size = 184801, upload-time = "2026-01-01T17:32:36.309Z" },
 ]
 
 [[package]]
@@ -3967,7 +4101,7 @@ gpu = [
 [package.metadata]
 requires-dist = [
     { name = "certifi", specifier = ">=2026.10.19" },
-    { name = "deltares-ai-platform-sdk", index = "https://internal-artifacts.deltares.nl/repository/aiplatform-python-dev/simple/" },
+    { name = "deltares-ai-platform-sdk", specifier = "==0.1.0.dev8301806", index = "https://internal-artifacts.deltares.nl/repository/aiplatform-python-dev/simple/" },
     { name = "ipykernel" },
     { name = "keras-tuner", specifier = ">=1.4.8" },
     { name = "matplotlib", specifier = ">=3.11.1" },

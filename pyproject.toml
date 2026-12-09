@@ -5,7 +5,7 @@ description = "TurboSWAN training, experiment tracking, and sweep workflows"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
-    "deltares-ai-platform-sdk",
+    "deltares-ai-platform-sdk==0.1.0.dev8301806",
     "keras-tuner>=1.4.8",
     "matplotlib>=3.11.1",
     "mlflow==3.17.0",
