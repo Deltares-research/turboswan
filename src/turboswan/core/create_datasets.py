@@ -24,8 +24,12 @@ def get_dataset(
     raster_width: int,
     valid_mask: np.ndarray = None,
 ):
-    """return a tfrecord dataset with all tfrecord files"""
-    dataset = tf.data.TFRecordDataset(files)
+    """return a tfrecord dataset with all tfrecord files
+
+    Files are read by 4 readers in parallel instead of one after another, which keeps the
+    GPUs fed. The samples are the same, but their order differs from reading file by file.
+    """
+    dataset = tf.data.TFRecordDataset(files, num_parallel_reads=4)
     dataset = dataset.map(
         lambda x: tf_parse(
             x,
