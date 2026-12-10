@@ -9,6 +9,7 @@ running (use training_sweep_loop to repeat the call locally).
 import argparse
 import datetime
 import logging
+import os
 import pathlib
 import re
 
@@ -88,8 +89,8 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument(
         "--state-path",
-        type=pathlib.Path,
-        help="stepped executors only; sweep state file (default: ~/turboswan/sweeps/<sweep-id>.json).",
+        help="stepped executors only; sweep state file, a local path or s3://bucket/key "
+        "(default: ~/turboswan/sweeps/<sweep-id>.json).",
     )
     parser.add_argument(
         "--cancel",
@@ -119,12 +120,23 @@ def main(argv: list[str] | None = None) -> int:
     base_config["run"]["model_version"] = f"{base_config['run']['model_version']}-{sweep_id}"
 
     if args.executor in STEPPED_EXECUTORS:
-        state_path = args.state_path or pathlib.Path.home() / "turboswan" / "sweeps" / f"{sweep_id}.json"
-        state_path.parent.mkdir(parents=True, exist_ok=True)
+        raw_state_path = args.state_path or str(pathlib.Path.home() / "turboswan" / "sweeps" / f"{sweep_id}.json")
+        if raw_state_path.startswith("s3://"):
+            # remote state means every step runs in a fresh pod, so nothing else may stay pod-local
+            if strategy.name == "optuna" and not os.environ.get("OPTUNA_STORAGE"):
+                parser.error("an s3:// --state-path needs OPTUNA_STORAGE; the ~/.optuna fallback is lost between pods")
+            if base_config["run"].get("mode", "local") != "dnai":
+                parser.error('an s3:// --state-path needs run.mode = "dnai"; local MLflow is lost between pods')
+            if args.executor == "local-process":
+                parser.error("an s3:// --state-path only applies to --executor slurm (local-process keeps job files next to the state)")
+            state_path = raw_state_path
+        else:
+            state_path = pathlib.Path(raw_state_path)
+            state_path.parent.mkdir(parents=True, exist_ok=True)
         if args.executor == "slurm":
             executor = SlurmExecutor(SlurmSettings(), sweep_id)
         else:
-            executor = LocalProcessExecutor(state_path.with_suffix(""))
+            executor = LocalProcessExecutor(pathlib.Path(raw_state_path).with_suffix(""))
         if args.cancel:
             print(f"cancelled {cancel_sweep(state_path, executor)} pending job(s)")
             return 0

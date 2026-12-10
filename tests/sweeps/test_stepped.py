@@ -1,5 +1,6 @@
 """Tests for turboswan.mlops.sweeps.stepped."""
 
+import io
 import json
 from pathlib import Path
 
@@ -76,7 +77,7 @@ def make_step(tmp_path: Path, base_config: dict):
     from turboswan.mlops.sweeps.configuration import StrategyConfig, SweepConfig
     from turboswan.mlops.sweeps.stepped.driver import step_sweep
 
-    def make(executor: FakeSlurm, strategy: StrategyConfig | None = None):
+    def make(executor: FakeSlurm, strategy: StrategyConfig | None = None, location=None):
         def step() -> bool:
             return step_sweep(
                 SweepConfig(base_config_toml="unused.toml"),
@@ -84,7 +85,7 @@ def make_step(tmp_path: Path, base_config: dict):
                 {},
                 base_config,
                 sweep_id="test",
-                state_path=tmp_path / "sweep.json",
+                state_path=location or tmp_path / "sweep.json",
                 executor=executor,
             )
 
@@ -226,6 +227,47 @@ def test_cancel_sweep_cancels_every_pending_job(make_step, state_path: Path) -> 
 
     assert cancel_sweep(state_path, executor) == 2
     assert executor.cancelled == ["job-0", "job-1"]
+
+
+class FakeS3:
+    """The two boto3 S3 client calls SweepState uses, backed by a dict."""
+
+    class exceptions:
+        class NoSuchKey(Exception):
+            pass
+
+    def __init__(self) -> None:
+        self.objects: dict[tuple[str, str], bytes] = {}
+
+    def get_object(self, Bucket: str, Key: str) -> dict:
+        if (Bucket, Key) not in self.objects:
+            raise self.exceptions.NoSuchKey(Key)
+        return {"Body": io.BytesIO(self.objects[Bucket, Key])}
+
+    def put_object(self, Bucket: str, Key: str, Body: bytes, **kwargs) -> None:
+        self.objects[Bucket, Key] = Body
+
+
+def test_step_sweep_and_cancel_with_state_in_s3(make_step, monkeypatch, tmp_path: Path) -> None:
+    from turboswan.mlops.sweeps.stepped import state
+    from turboswan.mlops.sweeps.stepped.driver import cancel_sweep
+
+    s3 = FakeS3()
+    monkeypatch.setattr(state, "s3_client", lambda: s3)
+    url = "s3://bucket/sweeps/test.json"
+    executor = FakeSlurm()
+    step = make_step(executor, location=url)
+
+    assert cancel_sweep(url, executor) == 0
+    assert step() is False
+    assert cancel_sweep(url, executor) == 2
+    while not step():
+        pass
+
+    saved = json.loads(s3.objects["bucket", "sweeps/test.json"])
+    assert saved["finished"]
+    assert [result["config_index"] for result in saved["results"]] == [0, 1, 2, 3, 4]
+    assert not (tmp_path / "sweep.json").exists()
 
 
 def test_step_sweep_prunes_cancels_and_skips_pruned_winner(

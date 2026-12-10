@@ -1,7 +1,6 @@
 """Advance a sweep by one poll per call, persisting its state between calls."""
 
 import logging
-import pathlib
 
 from mlflow.tracking import MlflowClient
 
@@ -20,7 +19,7 @@ from turboswan.mlops.sweeps.parent_run import (
 )
 from turboswan.mlops.sweeps.search import SearchStrategy, build_search_strategy
 from turboswan.mlops.sweeps.stepped.executors import SteppedExecutor
-from turboswan.mlops.sweeps.stepped.state import PendingTrial, SweepState
+from turboswan.mlops.sweeps.stepped.state import PendingTrial, StateLocation, SweepState
 from turboswan.mlops.sweeps.trial import failed_trial
 
 log = logging.getLogger(__name__)
@@ -42,7 +41,7 @@ def _epoch_history(client: MlflowClient, run_id: str, metric: str) -> dict[int, 
 def _record_submit_failure(
 	search: SearchStrategy,
 	state: SweepState,
-	state_path: pathlib.Path,
+	state_path: StateLocation,
 	config_index: int,
 	overrides: dict,
 	error: Exception,
@@ -61,13 +60,13 @@ def step_sweep(
 	base_config: dict,
 	*,
 	sweep_id: str,
-	state_path: pathlib.Path,
+	state_path: StateLocation,
 	executor: SteppedExecutor,
 	resume_study: str | None = None,
 	recipe_toml: bytes | None = None,
 ) -> bool:
 	"""Advance a sweep by one poll; return True once every config is scored."""
-	state = SweepState.model_validate_json(state_path.read_text()) if state_path.exists() else None
+	state = SweepState.load(state_path)
 	if state is not None and state.finished:
 		return True
 
@@ -191,11 +190,11 @@ def step_sweep(
 	return state.finished
 
 
-def cancel_sweep(state_path: pathlib.Path, executor: SteppedExecutor) -> int:
+def cancel_sweep(state_path: StateLocation, executor: SteppedExecutor) -> int:
 	"""Cancel every pending job; rerunning the sweep then records them as failed."""
-	if not state_path.exists():
+	state = SweepState.load(state_path)
+	if state is None:
 		return 0
-	state = SweepState.model_validate_json(state_path.read_text())
 	for trial in state.pending.values():
 		executor.cancel(trial.job_id)
 	return len(state.pending)
