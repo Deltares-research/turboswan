@@ -1,0 +1,56 @@
+# CPU smoke recipe for Snellius; demo.toml settings, outputs inside the job directory.
+
+[data]
+# the sbatch template binds the dataset directory read-only to /data
+source = "/data"
+train_subdir = "train_data"
+val_subdir = "val_data"
+min_max_file = "min_max_files/min-max-values-all.nc"
+valid_mask_file = "valid-mask.npy"
+max_tfrecords = 2
+input_variables = ["xwnd", "ywnd", "wl"]
+output_variables = ["hs"]
+boundary_variables = ["hs_bnd", "tp_bnd", "theta0_bnd"]
+indices = [3]
+shuffle_buffer_size = 8
+seed = 0
+
+[augmentation]
+flip_horizontal = false
+flip_vertical = false
+rotate_180 = false
+
+[model]
+widths = [4, 8, 8, 8, 8, 8]
+block_depth = 1
+kernel_size = 5
+dropout = true
+
+[training]
+learning_rate = 1e-4
+lr_decay_steps = 10000
+lr_decay_rate = 0.9
+n_epochs = 3
+batch_size = 2
+steps_per_epoch = 3
+validation_steps = 1
+steps_per_execution = 1
+verbose = 2
+
+[run]
+mode = "local"
+# relative: resolved against the job directory (apptainer --pwd)
+model_dir = "outputs"
+model_version = "turbo_swan_demo"
+tensorboard = false
+checkpoint = false
+save_final = true
+
+[mlflow]
+experiment_name = "turboswan/snellius-demo"
+model_name = "turboswan-hs-demo"
+description = "TurboSWAN CPU smoke run on SURF Snellius."
+
+[mlflow.metric_labels]
+loss = "Training masked MSE - normalised wave height"
+val_loss = "Validation masked MSE - normalised wave height"
