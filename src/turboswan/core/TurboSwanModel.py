@@ -1,8 +1,8 @@
+import keras
 import numpy as np
-import tensorflow as tf
-import tensorflow.keras.backend as K
-from tensorflow.keras import Input, Model
-from tensorflow.keras.layers import (
+from keras import Input, Model, ops
+from keras.layers import (
+    Add,
     AveragePooling2D,
     BatchNormalization,
     Concatenate,
@@ -11,6 +11,8 @@ from tensorflow.keras.layers import (
     Cropping2D,
     Dense,
     Dropout,
+    Flatten,
+    Reshape,
     UpSampling2D,
     ZeroPadding2D,
 )
@@ -56,7 +58,7 @@ class TurboSwanModel:
             x = Conv2D(width, kernel_size=self.k, padding="same")(x)
             x = BatchNormalization()(x)
             x = Conv2D(width, kernel_size=self.k, padding="same")(x)
-            x = tf.keras.layers.Add()([x, residual])
+            x = Add()([x, residual])
             if self.dropout:
                 x = Dropout(0.2)(x)
             return x
@@ -70,7 +72,7 @@ class TurboSwanModel:
             x = Conv2DTranspose(width, kernel_size=self.k, padding="same")(x)
             x = BatchNormalization()(x)
             x = Conv2DTranspose(width, kernel_size=self.k, padding="same")(x)
-            x = tf.keras.layers.Add()([x, residual])
+            x = Add()([x, residual])
             if self.dropout:
                 x = Dropout(0.2)(x)
             return x
@@ -131,32 +133,32 @@ class TurboSwanModel:
         for _ in range(self.block_depth):
             x = self.ResidualBlock(self.widths[-1])(x)
 
-        img_shape = K.int_shape(x)
-        x = tf.keras.layers.Flatten()(x)
-        x = tf.keras.layers.Dense(256)(x)
-        x = tf.keras.layers.BatchNormalization()(x)
+        img_shape = x.shape
+        x = Flatten()(x)
+        x = Dense(256)(x)
+        x = BatchNormalization()(x)
 
         bnd_input = Input(self.bnd_input_shape)
-        bnd_x = tf.keras.layers.Flatten()(bnd_input)
-        bnd_x = tf.keras.layers.Dense(
+        bnd_x = Flatten()(bnd_input)
+        bnd_x = Dense(
             self.bnd_input_shape[0] * self.bnd_input_shape[1]
         )(bnd_x)
-        bnd_x = tf.keras.layers.BatchNormalization()(bnd_x)
-        bnd_x = tf.keras.layers.Dense(128)(bnd_x)
-        bnd_x = tf.keras.layers.BatchNormalization()(bnd_x)
-        bnd_x = tf.keras.layers.Dense(256)(bnd_x)
-        bnd_x = tf.keras.layers.BatchNormalization()(bnd_x)
-        bnd_x = tf.keras.layers.Dense(256)(bnd_x)
-        bnd_x = tf.keras.layers.BatchNormalization()(bnd_x)
+        bnd_x = BatchNormalization()(bnd_x)
+        bnd_x = Dense(128)(bnd_x)
+        bnd_x = BatchNormalization()(bnd_x)
+        bnd_x = Dense(256)(bnd_x)
+        bnd_x = BatchNormalization()(bnd_x)
+        bnd_x = Dense(256)(bnd_x)
+        bnd_x = BatchNormalization()(bnd_x)
 
-        x = tf.keras.layers.Concatenate()([x, bnd_x])
-        x = tf.keras.layers.Dense(512)(x)
-        x = tf.keras.layers.BatchNormalization()(x)
+        x = Concatenate()([x, bnd_x])
+        x = Dense(512)(x)
+        x = BatchNormalization()(x)
 
-        x = tf.keras.layers.Dense(img_shape[1] * img_shape[2] * img_shape[3])(x)
-        x = tf.keras.layers.BatchNormalization()(x)
+        x = Dense(img_shape[1] * img_shape[2] * img_shape[3])(x)
+        x = BatchNormalization()(x)
 
-        x = tf.keras.layers.Reshape((img_shape[1], img_shape[2], img_shape[3]))(x)
+        x = Reshape((img_shape[1], img_shape[2], img_shape[3]))(x)
 
         for width in reversed(self.widths[1:-1]):
             x = self.UpBlock(width)([x, skips])
@@ -188,8 +190,8 @@ class TurboSwanModel:
             b = b * (2 * np.pi) / 360
         a = a % (2 * np.pi)
         b = b % (2 * np.pi)
-        diff = tf.math.abs(a - b)
-        return tf.math.minimum(diff, 2 * np.pi - diff) / (2 * np.pi)
+        diff = ops.abs(a - b)
+        return ops.minimum(diff, 2 * np.pi - diff) / (2 * np.pi)
 
     @staticmethod
     def masked_loss(mask=None):  # `mask` is unused here, but kept for compatibility
@@ -198,15 +200,11 @@ class TurboSwanModel:
             mask = y_true[..., -1]  # shape: (batch, H, W)
             y_true_val = y_true[..., :-1]  # shape: (batch, H, W, C)
 
-            # Flatten everything to apply mask
-            mask_flat = tf.reshape(mask, [-1])
-            y_true_flat = tf.reshape(y_true_val, [-1, tf.shape(y_true_val)[-1]])
-            y_pred_flat = tf.reshape(y_pred, [-1, tf.shape(y_pred)[-1]])
-
-            # Apply mask
-            masked_true = tf.boolean_mask(y_true_flat, mask_flat)
-            masked_pred = tf.boolean_mask(y_pred_flat, mask_flat)
-
-            return tf.reduce_mean(tf.square(masked_true - masked_pred))
+            # Mean over the valid pixels, written as a masked sum so the shapes stay
+            # static (boolean_mask has a data-dependent shape, which XLA/JAX cannot compile).
+            valid = ops.cast(mask != 0, y_pred.dtype)[..., None]
+            squared_error = ops.square(y_true_val - y_pred) * valid
+            channels = y_pred.shape[-1]
+            return ops.sum(squared_error) / (ops.sum(valid) * channels)
 
         return loss

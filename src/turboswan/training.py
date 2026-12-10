@@ -1,8 +1,9 @@
+import contextlib
 import pathlib
 
 import keras
 import numpy as np
-import tensorflow as tf
+import tensorflow as tf  # tf.data input pipeline (accepted by every Keras backend)
 import xarray as xr
 
 from turboswan.core import  (
@@ -117,13 +118,34 @@ def build_dataset(
     return dataset.prefetch(tf.data.AUTOTUNE)
 
 
-def get_strategy() -> tf.distribute.Strategy:
-    gpus = tf.config.list_logical_devices("GPU")
-    if len(gpus) > 1:
+def gpu_count() -> int:
+    try:
+        return len(keras.distribution.list_devices("gpu"))
+    except RuntimeError:  # JAX raises when no GPU platform is present
+        return 0
+
+
+def distribution_scope() -> contextlib.AbstractContextManager:
+    """Scope in which the model is built and trained on all visible GPUs.
+
+    With one GPU there is nothing to set up. With several, the data-parallel
+    mechanism depends on the Keras backend: tf.distribute.MirroredStrategy on
+    TensorFlow, keras.distribution.DataParallel on JAX.
+    """
+    if gpu_count() < 2:
+        return contextlib.nullcontext()
+    backend = keras.backend.backend()
+    if backend == "tensorflow":
+        gpus = tf.config.list_logical_devices("GPU")
         return tf.distribute.MirroredStrategy(
             devices=gpus, cross_device_ops=tf.distribute.HierarchicalCopyAllReduce()
+        ).scope()
+    if backend == "jax":
+        keras.distribution.set_distribution(
+            keras.distribution.DataParallel(devices=keras.distribution.list_devices("gpu"))
         )
-    return tf.distribute.get_strategy()
+        return contextlib.nullcontext()
+    raise ValueError(f"Multi-GPU training is not supported on the {backend} backend")
 
 
 def build_model(
@@ -167,7 +189,9 @@ def compile_model(
         decay_rate=training_cfg.lr_decay_rate,
     )
     compile_forward_call_only = (
-        training_cfg.jit_compile and tf.distribute.get_strategy().num_replicas_in_sync > 1
+        training_cfg.jit_compile
+        and keras.backend.backend() == "tensorflow"
+        and gpu_count() > 1
     )
     model.compile(
         loss=model_builder.masked_loss(),
@@ -250,8 +274,7 @@ def run_training(
         repeat=training_cfg.validation_steps is not None,
     )
 
-    strategy = get_strategy()
-    with strategy.scope():
+    with distribution_scope():
         model_builder = build_model(model_cfg, data_cfg, min_max_ds)
         model = compile_model(model_builder, training_cfg)
 
