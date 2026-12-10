@@ -141,6 +141,7 @@ def build_model(
         k=model_cfg.kernel_size,
         min_max_values=min_max_ds,
         dropout=model_cfg.dropout,
+        fold_full_resolution=model_cfg.fold_full_resolution,
     )
 
 

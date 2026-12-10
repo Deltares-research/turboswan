@@ -65,6 +65,8 @@ class ModelConfig(_Section):
     block_depth: PositiveInt = 3
     kernel_size: PositiveInt = 5
     dropout: bool = True
+    # Compute the full-resolution level on 2x2-folded data: same maths, faster on GPU.
+    fold_full_resolution: bool = True
 
 
 class TrainingConfig(_Section):
