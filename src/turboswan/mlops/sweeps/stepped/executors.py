@@ -99,7 +99,7 @@ class SlurmExecutor:
 			_TEMPLATE,
 			{
 				**self.settings.slurm.model_dump(),
-				"sif": self.settings.apptainer.sif_path,
+				"sif": self.settings.apptainer.sif_path(self.settings.apptainer.tag),
 				"data_dir": self.settings.data_dir,
 				"job_dir": job_dir,
 				"job_name": f"{kwargs['sweep_id']}-cfg{config_index:02d}",

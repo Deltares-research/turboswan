@@ -8,8 +8,6 @@ from deltares_ai_platform_sdk.slurm import client
 
 from turboswan.mlops.sweeps.stepped.executors import SlurmExecutor, SlurmSettings
 
-SIF_IMAGE = "docker://containers.deltares.nl/turboswan/training:dev-0.1.0-fab4c90"
-
 
 class FakeFile(io.StringIO):
     def __init__(self, files: dict[str, str], path: str, mode: str) -> None:
@@ -49,7 +47,8 @@ def make_executor(monkeypatch):
         "TURBOSWAN_SWEEP_SLURM__PARTITION": "rome",
         "TURBOSWAN_SWEEP_SLURM__CPUS_PER_TASK": "16",
         "TURBOSWAN_SWEEP_SLURM__TIME_LIMIT": "00:15:00",
-        "TURBOSWAN_SWEEP_APPTAINER__IMAGE": SIF_IMAGE,
+        "TURBOSWAN_SWEEP_APPTAINER__REPOSITORY": "docker://containers.deltares.nl/turboswan/training",
+        "TURBOSWAN_SWEEP_APPTAINER__TAG": "dev-0.1.0-fab4c90",
         "TURBOSWAN_SWEEP_APPTAINER__CACHE_DIR": "/projects/apptainer",
         "TURBOSWAN_SWEEP_DATA_DIR": "/projects/data",
     }
