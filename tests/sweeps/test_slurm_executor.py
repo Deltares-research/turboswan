@@ -132,3 +132,13 @@ def test_cancel_does_not_raise_on_failure(make_executor):
 def test_remote_dir_must_be_absolute(make_executor):
     with pytest.raises(ValueError, match="slurm.remote_dir"):
         make_executor(TURBOSWAN_SWEEP_SLURM__REMOTE_DIR="relative/jobs")
+
+
+def test_parse_private_key_loads_a_concrete_key_type():
+    import paramiko
+
+    from turboswan.mlops.sweeps.stepped.executors import _parse_private_key
+
+    text = io.StringIO()
+    paramiko.RSAKey.generate(2048).write_private_key(text)
+    assert isinstance(_parse_private_key(text.getvalue()), paramiko.RSAKey)

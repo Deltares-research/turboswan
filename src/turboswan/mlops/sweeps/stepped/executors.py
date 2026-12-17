@@ -57,6 +57,16 @@ class SlurmSettings(SnelliusProjectSettings):
 _TEMPLATE = pathlib.Path(__file__).with_name("trial.sbatch.j2")
 
 
+def _parse_private_key(text: str) -> paramiko.PKey:
+	"""The base PKey can't load a key itself, so try each concrete key type in turn."""
+	for key_class in (paramiko.Ed25519Key, paramiko.ECDSAKey, paramiko.RSAKey):
+		try:
+			return key_class.from_private_key(io.StringIO(text))
+		except paramiko.SSHException:
+			continue
+	raise ValueError("private_key is not a supported Ed25519, ECDSA or RSA key")
+
+
 def _ssh_connect(conn_id: str) -> paramiko.SSHClient:
 	"""Connect with the platform's Airflow connection, which a pod gets as the JSON env var AIRFLOW_CONN_<CONN_ID>."""
 	var = f"AIRFLOW_CONN_{conn_id.upper()}"
@@ -70,7 +80,7 @@ def _ssh_connect(conn_id: str) -> paramiko.SSHClient:
 	ssh.get_host_keys().add(host if port == 22 else f"[{host}]:{port}", entry.key.get_name(), entry.key)
 	ssh.set_missing_host_key_policy(paramiko.RejectPolicy())
 	# without a private key paramiko falls back to the ssh-agent, which is what a local run uses
-	pkey = paramiko.PKey.from_private_key(io.StringIO(extra["private_key"])) if extra.get("private_key") else None
+	pkey = _parse_private_key(extra["private_key"]) if extra.get("private_key") else None
 	ssh.connect(host, port=port, username=conn["login"], pkey=pkey, timeout=extra.get("conn_timeout", 30))
 	return ssh
 
