@@ -125,8 +125,9 @@ def main(argv: list[str] | None = None) -> int:
             # remote state means every step runs in a fresh pod, so nothing else may stay pod-local
             if strategy.name == "optuna" and not os.environ.get("OPTUNA_STORAGE"):
                 parser.error("an s3:// --state-path needs OPTUNA_STORAGE; the ~/.optuna fallback is lost between pods")
-            if base_config["run"].get("mode", "local") != "dnai":
-                parser.error('an s3:// --state-path needs run.mode = "dnai"; local MLflow is lost between pods')
+            # TEMPORARY for the Snellius test: allow local MLflow with s3 state
+            # if base_config["run"].get("mode", "local") != "dnai":
+            #     parser.error('an s3:// --state-path needs run.mode = "dnai"; local MLflow is lost between pods')
             if args.executor == "local-process":
                 parser.error("an s3:// --state-path only applies to --executor slurm (local-process keeps job files next to the state)")
             state_path = raw_state_path
