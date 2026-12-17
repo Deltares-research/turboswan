@@ -1,5 +1,5 @@
 version = 1
-revision = 5
+revision = 3
 requires-python = ">=3.12"
 resolution-markers = [
     "(python_full_version < '3.13' and platform_machine != 'ARM64') or (python_full_version < '3.13' and sys_platform != 'win32')",
@@ -853,7 +853,7 @@ wheels = [
 
 [[package]]
 name = "deltares-ai-platform-sdk"
-version = "0.1.0.dev8301806"
+version = "0.2.0.dev8343864"
 source = { registry = "https://internal-artifacts.deltares.nl/repository/aiplatform-python-dev/simple/" }
 dependencies = [
     { name = "boto3" },
@@ -869,9 +869,9 @@ dependencies = [
     { name = "ray" },
     { name = "scikit-learn" },
 ]
-sdist = { url = "https://internal-artifacts.deltares.nl/repository/aiplatform-python-dev/packages/deltares-ai-platform-sdk/0.1.0.dev8301806/deltares_ai_platform_sdk-0.1.0.dev8301806.tar.gz", hash = "sha256:a5c2ed09fdff25dc2b851a9e518944358860df8385597d57e5122ec21a015ca5", size = 24661, upload-time = "2026-12-09T15:51:38.996Z" }
+sdist = { url = "https://internal-artifacts.deltares.nl/repository/aiplatform-python-dev/packages/deltares-ai-platform-sdk/0.2.0.dev8343864/deltares_ai_platform_sdk-0.2.0.dev8343864.tar.gz", hash = "sha256:0fe2473f69c68adf3bdd6c02c0a82488d9b912a249f719978d421eaa8ae81423", size = 25016, upload-time = "2026-12-17T11:48:07.57Z" }
 wheels = [
-    { url = "https://internal-artifacts.deltares.nl/repository/aiplatform-python-dev/packages/deltares-ai-platform-sdk/0.1.0.dev8301806/deltares_ai_platform_sdk-0.1.0.dev8301806-py3-none-any.whl", hash = "sha256:bfa190a4a2e7ab5373185a465fe1d81161e4068c4a31b3c8bad4545568035e19", size = 29902, upload-time = "2026-12-09T15:51:38.952Z" },
+    { url = "https://internal-artifacts.deltares.nl/repository/aiplatform-python-dev/packages/deltares-ai-platform-sdk/0.2.0.dev8343864/deltares_ai_platform_sdk-0.2.0.dev8343864-py3-none-any.whl", hash = "sha256:e964936075eb9514d90ceba2658ce4ef37cc497ab63189801db09f989bec7129", size = 30281, upload-time = "2026-12-17T11:48:07.531Z" },
 ]
 
 [[package]]
@@ -4101,7 +4101,7 @@ gpu = [
 [package.metadata]
 requires-dist = [
     { name = "certifi", specifier = ">=2026.10.19" },
-    { name = "deltares-ai-platform-sdk", specifier = "==0.1.0.dev8301806", index = "https://internal-artifacts.deltares.nl/repository/aiplatform-python-dev/simple/" },
+    { name = "deltares-ai-platform-sdk", specifier = "==0.2.0.dev8343864", index = "https://internal-artifacts.deltares.nl/repository/aiplatform-python-dev/simple/" },
     { name = "ipykernel" },
     { name = "keras-tuner", specifier = ">=1.4.8" },
     { name = "matplotlib", specifier = ">=3.11.1" },

@@ -8,8 +8,6 @@ from deltares_ai_platform_sdk.slurm import client
 
 from turboswan.mlops.sweeps.stepped.executors import SlurmExecutor, SlurmSettings
 
-SIF_IMAGE = "docker://containers.deltares.nl/turboswan/training:dev-0.1.0-fab4c90"
-
 
 class FakeFile(io.StringIO):
     def __init__(self, files: dict[str, str], path: str, mode: str) -> None:
@@ -49,7 +47,8 @@ def make_executor(monkeypatch):
         "TURBOSWAN_SWEEP_SLURM__PARTITION": "rome",
         "TURBOSWAN_SWEEP_SLURM__CPUS_PER_TASK": "16",
         "TURBOSWAN_SWEEP_SLURM__TIME_LIMIT": "00:15:00",
-        "TURBOSWAN_SWEEP_APPTAINER__IMAGE": SIF_IMAGE,
+        "TURBOSWAN_SWEEP_APPTAINER__REPOSITORY": "docker://containers.deltares.nl/turboswan/training",
+        "TURBOSWAN_SWEEP_APPTAINER__TAG": "dev-0.1.0-fab4c90",
         "TURBOSWAN_SWEEP_APPTAINER__CACHE_DIR": "/projects/apptainer",
         "TURBOSWAN_SWEEP_DATA_DIR": "/projects/data",
     }
@@ -133,3 +132,13 @@ def test_cancel_does_not_raise_on_failure(make_executor):
 def test_remote_dir_must_be_absolute(make_executor):
     with pytest.raises(ValueError, match="slurm.remote_dir"):
         make_executor(TURBOSWAN_SWEEP_SLURM__REMOTE_DIR="relative/jobs")
+
+
+def test_parse_private_key_loads_a_concrete_key_type():
+    import paramiko
+
+    from turboswan.mlops.sweeps.stepped.executors import _parse_private_key
+
+    text = io.StringIO()
+    paramiko.RSAKey.generate(2048).write_private_key(text)
+    assert isinstance(_parse_private_key(text.getvalue()), paramiko.RSAKey)
