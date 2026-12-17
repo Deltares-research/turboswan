@@ -1,0 +1,26 @@
+#!/bin/bash
+# Rendered by turboswan.mlops.sweeps.stepped.executors.SlurmExecutor into {{ job_dir }}/job.sbatch.
+#SBATCH --job-name={{ job_name }}
+#SBATCH --account={{ account }}
+#SBATCH --partition={{ partition }}
+{% if constraint %}
+#SBATCH --constraint={{ constraint }}
+{% endif %}
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task={{ cpus_per_task }}
+#SBATCH --time={{ time_limit }}
+#SBATCH --output={{ job_dir }}/slurm-%j.out
+{% if gpus %}
+#SBATCH --gpus={{ gpus }}
+{% endif %}
+
+set -euo pipefail
+umask 0007
+cd "{{ job_dir }}"
+
+echo "Slurm job ${SLURM_JOB_ID} on $(hostname) (partition ${SLURM_JOB_PARTITION}, ${SLURM_CPUS_PER_TASK} cpus) at $(date -Is)"
+apptainer exec {% if gpus %}--nv {% endif %}--cleanenv --pwd "{{ job_dir }}" \
+  --bind "{{ data_dir }}:/data:ro" --bind "{{ job_dir }}" \
+  "{{ sif }}" \
+  python -m turboswan.mlops.sweeps.trial "{{ args_path }}"
+echo "done at $(date -Is)"
